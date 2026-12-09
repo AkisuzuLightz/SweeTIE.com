@@ -55,50 +55,12 @@ h3 {
 	z-index: 10;
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
+	justify-content: flex-end;
 	gap: 16px;
 	padding: 12px clamp(16px, 5vw, 40px);
 	background: var(--page-nav);
 	backdrop-filter: blur(8px);
 	border-bottom: 1px solid var(--page-line);
-}
-
-.brand {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	color: inherit;
-	text-decoration: none;
-	font-size: 15px;
-	font-weight: 700;
-	letter-spacing: 0.14em;
-}
-
-.brand-mark {
-	display: grid;
-	grid-template-columns: repeat(2, 7px);
-	grid-template-rows: repeat(2, 7px);
-	gap: 2px;
-}
-
-.brand-mark i {
-	display: block;
-	background: var(--px-primary-6);
-}
-
-.brand-mark i:nth-child(2),
-.brand-mark i:nth-child(3) {
-	opacity: 0.45;
-}
-
-.brand-sub {
-	display: block;
-	margin-top: 2px;
-	font-size: 8px;
-	font-weight: 400;
-	letter-spacing: 0.32em;
-	color: var(--page-muted);
-	line-height: 1;
 }
 
 .nav-links {
@@ -115,6 +77,10 @@ h3 {
 	color: inherit;
 	text-decoration: none;
 	transition: color 0.2s;
+}
+
+.nav-ico-img {
+	object-fit: contain;
 }
 
 .nav-ico {
@@ -484,6 +450,15 @@ h3 {
 	image-rendering: pixelated;
 }
 
+/* Dark mode: disable the white gradient and render the logo in white. */
+html.dark .rc-hero::after {
+	background: none;
+}
+
+html.dark .rc-logo {
+	filter: brightness(0) invert(1);
+}
+
 .rc-tagline {
 	margin: 0;
 	font-size: clamp(0.9rem, 2vw, 1.15rem);
@@ -501,11 +476,12 @@ h3 {
 }
 
 /* Row of [download group] [github button]. The group stacks the primary
-   download button and the "其他版本" link so the link centers to the button. */
+   download button and the "其他版本" link so the link centers to the button.
+   Top-align so the primary download button lines up with the GitHub button. */
 .rc-actions {
 	margin-top: 28px;
 	display: flex;
-	align-items: center;
+	align-items: flex-start;
 	justify-content: center;
 	gap: 12px;
 	flex-wrap: wrap;
@@ -640,7 +616,13 @@ h3 {
 	color: var(--page-muted);
 }
 
-/* ---------- Home: works + about ---------- */
+/* ---------- Home: projects + about ---------- */
+
+.project-list {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
 
 .home-work {
 	display: flex;

@@ -1,12 +1,5 @@
 <template>
 	<header class="nav">
-		<a class="brand" href="#/">
-			<span class="brand-mark" aria-hidden="true">
-				<i></i><i></i><i></i><i></i>
-			</span>
-			<span class="brand-text">SweeTIE.com</span>
-		</a>
-
 		<nav class="nav-links">
 			<RouterLink class="nav-link" to="/">
 				<svg class="nav-ico" viewBox="0 0 8 8" aria-hidden="true">
@@ -22,12 +15,7 @@
 				Reclarify
 			</RouterLink>
 			<a class="nav-link" href="https://shika-works.github.io/pixelium-design/" target="_blank">
-				<svg class="nav-ico" viewBox="0 0 8 8" aria-hidden="true">
-					<rect x="1" y="1" width="2" height="2" fill="currentColor" />
-					<rect x="5" y="1" width="2" height="2" fill="currentColor" opacity="0.5" />
-					<rect x="1" y="5" width="2" height="2" fill="currentColor" opacity="0.5" />
-					<rect x="5" y="5" width="2" height="2" fill="currentColor" />
-				</svg>
+				<img class="nav-ico nav-ico-img" src="/icons/pixelium.png" alt="" aria-hidden="true" />
 				Pixelium
 			</a>
 			<a class="nav-link" href="https://github.com/AkisuzuLightz" target="_blank">
