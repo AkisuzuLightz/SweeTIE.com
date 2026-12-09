@@ -5,14 +5,21 @@ node_modules/
 dist/
 dist-single/
 
-# Preview screenshots (generated)
+# Generated screenshots / temp capture artifacts
 preview/
 _shots/
+
+# Internal notes (not published)
+SPEC.md
 
 # Logs
 *.log
 npm-debug.log*
 pnpm-debug.log*
+
+# Env
+.env
+.env.*
 
 # Editor / OS
 .vscode/
