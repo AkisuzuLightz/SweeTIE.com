@@ -5,7 +5,6 @@
 
 			<div class="rc-brand">
 				<div class="rc-logo-wrap">
-					<div class="rc-logo-glow" aria-hidden="true"></div>
 					<img class="rc-logo" :src="logo" alt="Reclarify" />
 				</div>
 				<p class="rc-tagline">让每一页重新变得清晰</p>
@@ -17,15 +16,15 @@
 			</p>
 
 			<div class="rc-actions">
-				<div class="rc-downloads">
+				<div class="rc-download-group">
 					<button type="button" class="rc-btn rc-btn-primary" @click="download">
 						{{ downloadLabel }}
 					</button>
-					<a class="rc-btn rc-btn-outline" href="https://github.com/AkisuzuLightz/Reclarify" target="_blank"
-						>前往 GitHub</a
-					>
+					<a class="rc-other-versions" :href="releasesUrl" target="_blank">其他版本</a>
 				</div>
-				<a class="rc-other-versions" :href="releasesUrl" target="_blank">其他版本</a>
+				<a class="rc-btn rc-btn-outline" href="https://github.com/AkisuzuLightz/Reclarify" target="_blank"
+					>前往 GitHub</a
+				>
 			</div>
 
 			<p v-if="note" class="rc-download-note">{{ note }}</p>
@@ -97,15 +96,17 @@
 				<div class="cta-body">
 					<h2>就绪，解压即用</h2>
 					<p>仅支持 Windows 10 / 11（64 位），无需安装。开源项目，欢迎 Star 与反馈。</p>
-					<Space :margin="10" justify="center">
-						<button type="button" class="rc-btn rc-btn-primary" @click="download">
-							{{ downloadLabel }}
-						</button>
+					<div class="rc-actions">
+						<div class="rc-download-group">
+							<button type="button" class="rc-btn rc-btn-primary" @click="download">
+								{{ downloadLabel }}
+							</button>
+							<a class="rc-other-versions" :href="releasesUrl" target="_blank">其他版本</a>
+						</div>
 						<a class="rc-btn rc-btn-outline" href="https://github.com/AkisuzuLightz/Reclarify" target="_blank"
 							>查看源码</a
 						>
-					</Space>
-					<a class="rc-other-versions" :href="releasesUrl" target="_blank">其他版本</a>
+					</div>
 				</div>
 			</Card>
 		</section>
@@ -114,7 +115,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { Card, Space, Tag } from '@pixelium/web-vue'
+import { Card, Tag } from '@pixelium/web-vue'
 
 const REPO = 'AkisuzuLightz/Reclarify'
 const releasesUrl = `https://github.com/${REPO}/releases`

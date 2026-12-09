@@ -1,136 +1,125 @@
 <template>
 	<main id="top">
+		<!-- Part 1: Welcome -->
 		<section class="hero">
-			<Tag variant="outline" theme="success" shape="round" size="small">
-				v0.2.3-alpha 鹿鹿大作
-			</Tag>
+			<Tag variant="outline" theme="success" shape="round" size="small">欢迎来访 · Welcome</Tag>
 
 			<h1>
-				复古像素美学
-				<span class="hero-accent">现代 Vue 组件库</span>
+				你好，这里是
+				<span class="hero-accent">SweeTIE.com</span>
 			</h1>
 
 			<p class="hero-lead">
-				90+ 个开箱即用的 Vue 3 组件，OKlab 色板、暗色模式、按需引入与完整类型推导，<br />
-				把早期游戏的质感带回现代前端工程。
+				一个由个人打理的像素风格小屋，收藏我做的工具、写下的东西，以及一些还在路上的想法。<br />
+				慢下来，随便逛逛。
 			</p>
 
 			<Space :margin="12" justify="center" class="hero-actions">
-				<Button size="large">开始使用</Button>
-				<Button size="large" variant="outline" theme="info">浏览组件</Button>
+				<Button size="large" @click="goReclarify">看看我的作品</Button>
+				<Button size="large" variant="outline" theme="info" @click="scrollToAbout">关于本站</Button>
 			</Space>
-
-			<div class="stats">
-				<div class="stat">
-					<strong><CountTo :to="99999" />+</strong>
-					<span>个组件</span>
-				</div>
-				<div class="stat">
-					<strong><CountTo :to="10000" />%</strong>
-					<span>TypeScript</span>
-				</div>
-				<div class="stat">
-					<strong><CountTo :to="2" /></strong>
-					<span>套主题</span>
-				</div>
-			</div>
 		</section>
 
-		<section id="features" class="section">
+		<!-- Part 2: 指向 Reclarify 页 -->
+		<section class="section">
 			<div class="section-head">
-				<Tag variant="plain" theme="primary" size="small" shape="rect">FEATURES</Tag>
-				<h2>为像素而生，也为工程而生</h2>
-				<p>手感复古，内里是现代前端该有的一切。</p>
+				<Tag variant="plain" theme="sakura" size="small" shape="rect">WORKS</Tag>
+				<h2>我的作品：Reclarify</h2>
+				<p>把 PDF 逐页渲染成图片、调亮度色阶、再合并回新 PDF 的桌面工具。</p>
+			</div>
+
+			<Card shape="round" class="feature">
+				<div class="home-work">
+					<div class="home-work-shot">
+						<img :src="reclarifyShot" alt="Reclarify 主界面" />
+					</div>
+					<div class="home-work-body">
+						<h3>Reclarify · PDF 色阶工具</h3>
+						<p>
+							给扫描件和电子版文档统一提对比、去灰底，输出干净、可打印的 PDF。只调亮度不改颜色，300 dpi
+							无损输出，Windows 上解压即用。
+						</p>
+						<div class="home-work-tags">
+							<Tag variant="outline" theme="info" shape="rect" size="small">桌面应用</Tag>
+							<Tag variant="outline" theme="info" shape="rect" size="small">Python</Tag>
+							<Tag variant="outline" theme="success" shape="rect" size="small">开源</Tag>
+						</div>
+						<div class="home-work-actions">
+							<RouterLink class="home-link-btn home-link-btn-primary" to="/reclarify">
+								前往 Reclarify 页面 →
+							</RouterLink>
+						</div>
+					</div>
+				</div>
+			</Card>
+		</section>
+
+		<!-- Part 3: 关于作者与本网页（预留内容） -->
+		<section id="about" class="section">
+			<div class="section-head">
+				<Tag variant="plain" theme="primary" size="small" shape="rect">ABOUT</Tag>
+				<h2>关于作者与本站</h2>
+				<p>一点自我介绍，和这个网站是怎么来的。</p>
 			</div>
 
 			<div class="feature-grid">
-				<Card v-for="feature in features" :key="feature.title" class="feature" shape="round">
+				<Card v-for="item in about" :key="item.title" class="feature" shape="round">
 					<div class="feature-body">
-						<span class="feature-icon" aria-hidden="true">{{ feature.icon }}</span>
-						<h3>{{ feature.title }}</h3>
-						<p>{{ feature.desc }}</p>
+						<span class="feature-icon" aria-hidden="true">{{ item.icon }}</span>
+						<h3>{{ item.title }}</h3>
+						<p>{{ item.desc }}</p>
 					</div>
 				</Card>
 			</div>
-		</section>
 
-		<section id="components" class="section">
-			<div class="section-head">
-				<Tag variant="plain" theme="sakura" size="small" shape="rect">COMPONENTS</Tag>
-				<h2>你需要的基础组件，这里都有</h2>
-				<p>从按钮到表格，从日期选择到上传，全部遵循同一套像素语言。</p>
-			</div>
-
-			<div class="component-tags">
-				<Tag v-for="name in components" :key="name" variant="outline" theme="info" shape="rect">
-					{{ name }}
-				</Tag>
-			</div>
-		</section>
-
-		<section id="start" class="section cta">
-			<Card shape="rect">
-				<div class="cta-body">
-					<h2>现在就开始</h2>
-					<p>一条命令接入你的 Vue 3 项目，剩下的交给像素。</p>
-					<Space :margin="10" justify="center">
-						<Button size="large">快速上手</Button>
-						<Button size="large" variant="outline" theme="sakura">阅读文档</Button>
-					</Space>
+			<div class="home-author">
+				<div class="home-author-avatar" aria-hidden="true">🦌</div>
+				<div class="home-author-text">
+					<h3>AkisuzuLightz</h3>
+					<p>
+						这里是一位独立开发者的个人站点。平时喜欢折腾像素风、桌面工具和小而美的东西，Reclarify
+						就是其中之一。这个网站本身也是拿像素风组件库 Pixelium 搭起来的。
+					</p>
+					<div class="home-author-links">
+						<a href="https://github.com/AkisuzuLightz" target="_blank">GitHub ↗</a>
+						<a href="https://shika-works.github.io/pixelium-design/" target="_blank">Pixelium 组件库 ↗</a>
+					</div>
 				</div>
-			</Card>
+			</div>
 		</section>
 	</main>
 </template>
 
 <script setup lang="ts">
-import { Button, Card, CountTo, Space, Tag } from '@pixelium/web-vue'
+import { useRouter } from 'vue-router'
+import { Button, Card, Space, Tag } from '@pixelium/web-vue'
 
-const features = [
+const router = useRouter()
+const reclarifyShot = '/reclarify/app_editor.png'
+
+function goReclarify() {
+	router.push('/reclarify')
+}
+
+function scrollToAbout() {
+	document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
+}
+
+const about = [
 	{
-		icon: '👾',
+		icon: '🧑‍💻',
+		title: '独立开发者',
+		desc: '一个人写代码、做设计、折腾工具，作品都开源在 GitHub 上。'
+	},
+	{
+		icon: '🎮',
 		title: '像素美学',
-		desc: '硬边像素、复古色板，还原早期游戏的质感与秩序感。'
+		desc: '偏爱早期游戏的像素质感，本站视觉即由 Pixelium 像素组件库驱动。'
 	},
 	{
-		icon: '🎨',
-		title: 'OKlab 色板',
-		desc: '基于 OKlab 色彩模型生成完整色板，明度变化时色相保持一致。'
-	},
-	{
-		icon: '🌙',
-		title: '暗色模式',
-		desc: '跟随系统偏好，也可以手动切换，无需额外配置。'
-	},
-	{
-		icon: '🧩',
-		title: '按需引入',
-		desc: '每个组件独立导出，未使用的代码会在打包时自动剔除。'
-	},
-	{
-		icon: '✅',
-		title: '类型安全',
-		desc: '100% TypeScript 源码，附带完整声明文件与严格类型检查。'
-	},
-	{
-		icon: '📐',
-		title: '响应式布局',
-		desc: 'Grid + Flex 与断点适配，移动端同样精致。'
+		icon: '🧭',
+		title: '这个网站',
+		desc: 'SweeTIE.com 是个人主页与作品集，内容会慢慢补充，敬请期待。'
 	}
-]
-
-const components = [
-	'Button',
-	'Card',
-	'Tag',
-	'Table',
-	'Dialog',
-	'DatePicker',
-	'Upload',
-	'Menu',
-	'Slider',
-	'Rate',
-	'Progress',
-	'Typewriter'
 ]
 </script>
