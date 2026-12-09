@@ -7,6 +7,7 @@ dist-single/
 
 # Preview screenshots (generated)
 preview/
+_shots/
 
 # Logs
 *.log

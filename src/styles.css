@@ -108,10 +108,84 @@ h3 {
 	font-size: 14px;
 }
 
+.nav-link {
+	color: inherit;
+	text-decoration: none;
+	transition: color 0.2s;
+}
+
+.nav-link:hover {
+	color: var(--px-primary-6);
+}
+
 .nav-line {
 	width: 1px;
 	height: 14px;
 	background: var(--page-line);
+}
+
+/* Hamburger toggle — only shown on narrow screens. */
+.nav-toggle {
+	display: none;
+	flex-direction: column;
+	justify-content: center;
+	gap: 4px;
+	width: 40px;
+	height: 34px;
+	padding: 0 8px;
+	background: transparent;
+	border: 1px solid var(--page-line);
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.nav-toggle span {
+	display: block;
+	height: 2px;
+	width: 100%;
+	background: var(--page-fg);
+	border-radius: 1px;
+}
+
+/* Dropdown panel — only present (v-if) on narrow screens. */
+.nav-menu {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: clamp(16px, 5vw, 40px);
+	min-width: 180px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 8px;
+	background: var(--page-bg);
+	border: 1px solid var(--page-line);
+	border-radius: 8px;
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.nav-menu-link {
+	padding: 9px 12px;
+	border-radius: 6px;
+	color: inherit;
+	text-decoration: none;
+	font-size: 14px;
+	transition: background-color 0.15s;
+}
+
+.nav-menu-link:hover {
+	background: var(--page-grid);
+	color: var(--px-primary-6);
+}
+
+.nav-menu-theme {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 9px 12px;
+	margin-top: 2px;
+	border-top: 1px solid var(--page-line);
+	font-size: 14px;
 }
 
 /* ---------- hero ---------- */
@@ -308,15 +382,13 @@ h3 {
 }
 
 @media (max-width: 720px) {
+	/* Collapse the inline links into a dropdown menu instead of hiding them. */
 	.nav-links {
-		gap: 12px;
+		display: none;
 	}
 
-	/* Keep the small-screen bar from overflowing; the theme switch stays reachable. */
-	.nav-links > a:nth-child(3),
-	.nav-links > a:nth-child(4),
-	.nav-line {
-		display: none;
+	.nav-toggle {
+		display: flex;
 	}
 }
 
@@ -342,4 +414,175 @@ h3 {
 	body {
 		transition: none;
 	}
+}
+
+/* ---------- Reclarify page ---------- */
+
+.reclarify {
+	width: 100%;
+}
+
+.rc-hero {
+	position: relative;
+	padding: clamp(56px, 9vw, 104px) 24px 24px;
+	text-align: center;
+	overflow: hidden;
+}
+
+.rc-hero::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(var(--page-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--page-grid) 1px, transparent 1px);
+	background-size: 28px 28px;
+	mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 100%);
+}
+
+.rc-brand {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	margin-top: 18px;
+	flex-wrap: wrap;
+}
+
+.rc-logo {
+	width: 56px;
+	height: 56px;
+	image-rendering: pixelated;
+}
+
+.rc-brand h1 {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	font-size: clamp(2.2rem, 6vw, 3.6rem);
+	letter-spacing: 0.02em;
+	line-height: 1.1;
+}
+
+.rc-tagline {
+	margin-top: 6px;
+	font-size: clamp(0.9rem, 2vw, 1.15rem);
+	font-weight: 400;
+	letter-spacing: 0.14em;
+	color: var(--page-muted);
+}
+
+.rc-lead {
+	max-width: 640px;
+	margin: 24px auto 0;
+	font-size: 15px;
+	line-height: 1.85;
+	color: var(--page-muted);
+}
+
+.rc-actions {
+	margin-top: 28px;
+}
+
+.rc-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 22px;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+	border-radius: 6px;
+	border: 2px solid transparent;
+	transition:
+		transform 0.12s,
+		background-color 0.2s,
+		color 0.2s;
+	cursor: pointer;
+}
+
+.rc-btn:active {
+	transform: translateY(1px);
+}
+
+.rc-btn-primary {
+	background: var(--px-primary-6);
+	color: #fff;
+	border-color: var(--px-primary-6);
+}
+
+.rc-btn-primary:hover {
+	filter: brightness(1.08);
+}
+
+.rc-btn-outline {
+	background: transparent;
+	color: var(--page-fg);
+	border-color: var(--page-line);
+}
+
+.rc-btn-outline:hover {
+	border-color: var(--px-primary-6);
+	color: var(--px-primary-6);
+}
+
+.rc-shot-section {
+	padding-top: clamp(32px, 5vw, 56px);
+}
+
+.rc-shot-card {
+	padding: 10px;
+}
+
+.rc-shot {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+}
+
+.rc-howto .rc-steps {
+	max-width: 720px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.rc-step {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	padding: 16px 18px;
+	background: var(--page-bg);
+	border: 1px solid var(--page-line);
+	border-radius: 8px;
+}
+
+.rc-step-no {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #fff;
+	background: var(--px-primary-6);
+	border-radius: 6px;
+}
+
+.rc-step h3 {
+	margin: 2px 0 4px;
+	font-size: 15px;
+}
+
+.rc-step p {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.7;
+	color: var(--page-muted);
 }
