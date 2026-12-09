@@ -1,7 +1,7 @@
 <template>
 	<main class="reclarify">
 		<section class="rc-hero">
-			<Tag variant="outline" theme="success" shape="round" size="small">PDF 色阶工具 · v0.3.3</Tag>
+			<Tag variant="outline" theme="success" shape="round" size="small">PDF 色阶工具 · {{ version }}</Tag>
 
 			<div class="rc-brand">
 				<img class="rc-logo" :src="logo" alt="Reclarify logo" />
@@ -107,7 +107,26 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { Card, Space, Tag } from '@pixelium/web-vue'
+
+// Latest release version, fetched live from the GitHub API.
+// Falls back to a known version if the request fails (offline / rate limit).
+const version = ref('v0.3.3')
+
+onMounted(async () => {
+	try {
+		const res = await fetch('https://api.github.com/repos/AkisuzuLightz/Reclarify/releases/latest', {
+			headers: { Accept: 'application/vnd.github+json' }
+		})
+		if (res.ok) {
+			const data = (await res.json()) as { tag_name?: string }
+			if (data.tag_name) version.value = data.tag_name
+		}
+	} catch {
+		// Keep the fallback version silently.
+	}
+})
 
 const logo = '/reclarify/logo.svg'
 const editorShot = '/reclarify/app_editor.png'
