@@ -443,30 +443,40 @@ h3 {
 
 .rc-brand {
 	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	margin-top: 24px;
+}
+
+.rc-logo-wrap {
+	position: relative;
+	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 16px;
-	margin-top: 18px;
-	flex-wrap: wrap;
+	padding: 24px clamp(24px, 8vw, 96px);
+}
+
+/* Gradient layer behind the logo: white at top → transparent at bottom. */
+.rc-logo-glow {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0.55) 45%, transparent 100%);
+	border-radius: 12px;
+	pointer-events: none;
 }
 
 .rc-logo {
-	width: 56px;
-	height: 56px;
+	position: relative;
+	z-index: 1;
+	width: clamp(200px, 34vw, 380px);
+	height: auto;
 	image-rendering: pixelated;
 }
 
-.rc-brand h1 {
-	display: flex;
-	flex-direction: column;
-	margin: 0;
-	font-size: clamp(2.2rem, 6vw, 3.6rem);
-	letter-spacing: 0.02em;
-	line-height: 1.1;
-}
-
 .rc-tagline {
-	margin-top: 6px;
+	margin: 0;
 	font-size: clamp(0.9rem, 2vw, 1.15rem);
 	font-weight: 400;
 	letter-spacing: 0.14em;
@@ -475,7 +485,7 @@ h3 {
 
 .rc-lead {
 	max-width: 640px;
-	margin: 24px auto 0;
+	margin: 20px auto 0;
 	font-size: 15px;
 	line-height: 1.85;
 	color: var(--page-muted);
@@ -483,6 +493,36 @@ h3 {
 
 .rc-actions {
 	margin-top: 28px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+}
+
+.rc-downloads {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.rc-other-versions {
+	font-size: 12px;
+	color: var(--page-muted);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	opacity: 0.85;
+}
+
+.rc-other-versions:hover {
+	color: var(--px-primary-6);
+}
+
+.rc-download-note {
+	margin: 12px auto 0;
+	max-width: 480px;
+	font-size: 12px;
+	color: var(--page-muted);
 }
 
 .rc-btn {
@@ -492,6 +532,7 @@ h3 {
 	padding: 10px 22px;
 	font-size: 14px;
 	font-weight: 700;
+	font-family: inherit;
 	letter-spacing: 0.04em;
 	text-decoration: none;
 	border-radius: 6px;

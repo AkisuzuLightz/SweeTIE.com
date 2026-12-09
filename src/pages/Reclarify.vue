@@ -4,11 +4,11 @@
 			<Tag variant="outline" theme="success" shape="round" size="small">PDF 色阶工具 · {{ version }}</Tag>
 
 			<div class="rc-brand">
-				<img class="rc-logo" :src="logo" alt="Reclarify logo" />
-				<h1>
-					Reclarify
-					<span class="rc-tagline">让每一页重新变得清晰</span>
-				</h1>
+				<div class="rc-logo-wrap">
+					<div class="rc-logo-glow" aria-hidden="true"></div>
+					<img class="rc-logo" :src="logo" alt="Reclarify" />
+				</div>
+				<p class="rc-tagline">让每一页重新变得清晰</p>
 			</div>
 
 			<p class="rc-lead">
@@ -16,14 +16,19 @@
 				适合整理扫描件和电子版文档：统一提对比、去掉灰底，输出干净、可打印的 PDF。
 			</p>
 
-			<Space :margin="12" justify="center" class="rc-actions">
-				<a class="rc-btn rc-btn-primary" href="https://github.com/AkisuzuLightz/Reclarify" target="_blank"
-					>前往 GitHub</a
-				>
-				<a class="rc-btn rc-btn-outline" href="https://github.com/AkisuzuLightz/Reclarify/releases" target="_blank"
-					>下载发布版</a
-				>
-			</Space>
+			<div class="rc-actions">
+				<div class="rc-downloads">
+					<button type="button" class="rc-btn rc-btn-primary" @click="download">
+						{{ downloadLabel }}
+					</button>
+					<a class="rc-btn rc-btn-outline" href="https://github.com/AkisuzuLightz/Reclarify" target="_blank"
+						>前往 GitHub</a
+					>
+				</div>
+				<a class="rc-other-versions" :href="releasesUrl" target="_blank">其他版本</a>
+			</div>
+
+			<p v-if="note" class="rc-download-note">{{ note }}</p>
 		</section>
 
 		<section class="section rc-shot-section">
@@ -93,13 +98,14 @@
 					<h2>就绪，解压即用</h2>
 					<p>仅支持 Windows 10 / 11（64 位），无需安装。开源项目，欢迎 Star 与反馈。</p>
 					<Space :margin="10" justify="center">
-						<a class="rc-btn rc-btn-primary" href="https://github.com/AkisuzuLightz/Reclarify" target="_blank"
+						<button type="button" class="rc-btn rc-btn-primary" @click="download">
+							{{ downloadLabel }}
+						</button>
+						<a class="rc-btn rc-btn-outline" href="https://github.com/AkisuzuLightz/Reclarify" target="_blank"
 							>查看源码</a
 						>
-						<a class="rc-btn rc-btn-outline" href="https://github.com/AkisuzuLightz/Reclarify/releases" target="_blank"
-							>下载 Reclarify</a
-						>
 					</Space>
+					<a class="rc-other-versions" :href="releasesUrl" target="_blank">其他版本</a>
 				</div>
 			</Card>
 		</section>
@@ -107,26 +113,120 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { Card, Space, Tag } from '@pixelium/web-vue'
 
-// Latest release version, fetched live from the GitHub API.
+const REPO = 'AkisuzuLightz/Reclarify'
+const releasesUrl = `https://github.com/${REPO}/releases`
+
+type ReleaseAsset = { name: string; browser_download_url: string }
+
+// Latest release version + assets, fetched live from the GitHub API.
 // Falls back to a known version if the request fails (offline / rate limit).
 const version = ref('v0.3.3')
+const assets = ref<ReleaseAsset[]>([])
+const note = ref('')
 
-onMounted(async () => {
+// ---- current system detection ----
+type OsKey = 'windows' | 'macos' | 'linux' | 'unknown'
+type ArchKey = 'x64' | 'arm64' | 'x86' | 'unknown'
+
+function detectOs(): OsKey {
+	const ua = navigator.userAgent.toLowerCase()
+	const plat = (navigator.platform || '').toLowerCase()
+	if (/windows|win32|win64/.test(ua) || plat.startsWith('win')) return 'windows'
+	if (/mac os|macintosh|macintel/.test(ua) || plat.includes('mac')) return 'macos'
+	if (/linux|x11/.test(ua) || plat.includes('linux')) return 'linux'
+	return 'unknown'
+}
+
+function detectArch(): ArchKey {
+	const ua = navigator.userAgent.toLowerCase()
+	if (/arm64|aarch64/.test(ua)) return 'arm64'
+	if (/win64|x64|x86_64|wow64|amd64/.test(ua)) return 'x64'
+	if (/i386|i686|x86/.test(ua)) return 'x86'
+	return 'unknown'
+}
+
+const os = detectOs()
+const arch = detectArch()
+
+const osLabel = computed(() => {
+	const map: Record<OsKey, string> = {
+		windows: 'Windows',
+		macos: 'macOS',
+		linux: 'Linux',
+		unknown: '你的系统'
+	}
+	const archMap: Record<ArchKey, string> = { x64: 'x64', arm64: 'arm64', x86: 'x86', unknown: '' }
+	const a = archMap[arch]
+	return map[os] + (a ? ` ${a}` : '')
+})
+
+// Reclarify is Windows x64 only. Pick the asset whose filename matches the
+// current system; otherwise fall back to any Windows build.
+function pickAsset(): ReleaseAsset | null {
+	const list = assets.value
+	if (!list.length) return null
+	const osTokens: Record<OsKey, RegExp> = {
+		windows: /win|windows|x64|setup|\.exe|\.zip/i,
+		macos: /mac|macos|darwin|dmg/i,
+		linux: /linux|appimage|\.deb|\.tar/i,
+		unknown: /win|windows|x64/i
+	}
+	const rx = osTokens[os]
+	// Prefer a zip/exe/installer asset matching the platform token.
+	const match = list.find((a) => rx.test(a.name) && /\.(zip|exe|msi|dmg|appimage|deb|tar\.gz)$/i.test(a.name))
+	if (match) return match
+	// Fallback: the first archive-like asset.
+	return list.find((a) => /\.(zip|exe|msi|dmg|appimage|deb|tar\.gz)$/i.test(a.name)) || null
+}
+
+const isSupported = computed(() => os === 'windows')
+
+const downloadLabel = computed(() =>
+	isSupported.value ? `下载 ${osLabel.value} 版` : `查看 ${osLabel.value} 可用版本`
+)
+
+function triggerDownload(url: string) {
+	const a = document.createElement('a')
+	a.href = url
+	a.rel = 'noopener'
+	document.body.appendChild(a)
+	a.click()
+	a.remove()
+}
+
+function download() {
+	const asset = pickAsset()
+	if (asset) {
+		triggerDownload(asset.browser_download_url)
+		return
+	}
+	// No compatible asset resolved — send to the releases page.
+	if (os !== 'windows') {
+		note.value = 'Reclarify 目前仅提供 Windows 10 / 11（64 位）版本。'
+	}
+	window.open(releasesUrl, '_blank', 'noopener')
+}
+
+async function loadRelease() {
 	try {
-		const res = await fetch('https://api.github.com/repos/AkisuzuLightz/Reclarify/releases/latest', {
+		const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
 			headers: { Accept: 'application/vnd.github+json' }
 		})
-		if (res.ok) {
-			const data = (await res.json()) as { tag_name?: string }
-			if (data.tag_name) version.value = data.tag_name
+		if (!res.ok) return
+		const data = (await res.json()) as { tag_name?: string; assets?: ReleaseAsset[] }
+		if (data.tag_name) version.value = data.tag_name
+		if (Array.isArray(data.assets)) {
+			assets.value = data.assets.map((a) => ({ name: a.name, browser_download_url: a.browser_download_url }))
 		}
 	} catch {
 		// Keep the fallback version silently.
 	}
-})
+}
+
+onMounted(loadRelease)
 
 const logo = '/reclarify/logo.svg'
 const editorShot = '/reclarify/app_editor.png'
