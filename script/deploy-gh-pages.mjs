@@ -1,0 +1,64 @@
+// One-click deploy: build the site, then force-push the built output to the
+// `gh-pages` branch, which GitHub Pages serves.
+//
+// Usage:  pnpm deploy   (or double-click deploy.cmd on Windows)
+//
+// Why local build: the Pixelium component library is a sibling directory
+// (../pixelium-design-0.2.3-alpha) that exists only on this machine, not in CI
+// or the repo. So we build here and publish the result to gh-pages.
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, rmSync, cpSync, writeFileSync, mkdirSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const REMOTE = 'https://github.com/AkisuzuLightz/SweeTIE.com.git'
+const BRANCH = 'gh-pages'
+
+function run(cmd, args, opts = {}) {
+	// On Windows, .cmd shims (pnpm.cmd) require a shell to execute.
+	const useShell = opts.shell ?? (process.platform === 'win32' && /\.cmd$/i.test(cmd))
+	const res = spawnSync(cmd, args, { cwd: opts.cwd || root, stdio: 'inherit', shell: useShell })
+	if (res.status !== 0) {
+		throw new Error(`Command failed: ${cmd} ${args.join(' ')}`)
+	}
+}
+
+function main() {
+	console.log('▶ 1/3 构建 (pnpm build)…')
+	run(process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm', ['build'])
+
+	const dist = path.join(root, 'dist')
+	const deploy = mkdtempSync(path.join(tmpdir(), 'sweetie-ghpages-'))
+	console.log('▶ 2/3 准备 gh-pages 内容…')
+
+	// Copy built output, ensure .nojekyll exists.
+	cpSync(dist, deploy, { recursive: true })
+	writeFileSync(path.join(deploy, '.nojekyll'), '')
+
+	// Fresh orphan commit on gh-pages.
+	const git = (args) => run('git', args, { cwd: deploy })
+	git(['init', '-q'])
+	git(['checkout', '-q', '-b', BRANCH])
+	git(['add', '-A'])
+	git([
+		'-c', 'user.name=AkisuzuLightz',
+		'-c', 'user.email=AkisuzuLightz@Gmail.com',
+		'commit', '-q', '-m', `deploy: ${new Date().toISOString()}`
+	])
+	git(['remote', 'add', 'origin', REMOTE])
+
+	console.log('▶ 3/3 推送 gh-pages…')
+	git(['push', '-f', 'origin', BRANCH])
+
+	rmSync(deploy, { recursive: true, force: true })
+	console.log('\n✅ 部署完成。稍等 1–2 分钟，访问 https://akisuzulightz.github.io/SweeTIE.com/')
+}
+
+try {
+	main()
+} catch (e) {
+	console.error('\n❌ 部署失败：', e.message)
+	process.exit(1)
+}

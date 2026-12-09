@@ -8,7 +8,8 @@
 		"dev": "vite",
 		"build": "vite build",
 		"build:single": "node script/build-single.mjs",
-		"preview": "vite preview"
+		"preview": "vite preview",
+		"deploy": "node script/deploy-gh-pages.mjs"
 	},
 	"dependencies": {
 		"@floating-ui/dom": "^1.7.4",

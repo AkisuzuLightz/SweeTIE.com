@@ -17,7 +17,7 @@
 				Reclarify
 			</RouterLink>
 			<a class="nav-link" href="https://shika-works.github.io/pixelium-design/" target="_blank">
-				<img class="nav-ico nav-ico-img" src="/icons/pixelium.png" alt="" aria-hidden="true" />
+				<img class="nav-ico nav-ico-img" :src="pixeliumIcon" alt="" aria-hidden="true" />
 				Pixelium
 			</a>
 			<a class="nav-link" href="https://github.com/AkisuzuLightz" target="_blank">
@@ -70,6 +70,7 @@ import { computed, onMounted, ref } from 'vue'
 import { Switch, useThemeMode } from '@pixelium/web-vue'
 
 const menuOpen = ref(false)
+const pixeliumIcon = `${import.meta.env.BASE_URL}icons/pixelium.png`
 
 // Support ?theme=dark / ?theme=light for screenshots and doc deep links,
 // otherwise follow the system preference.

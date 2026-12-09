@@ -229,8 +229,8 @@ async function loadRelease() {
 
 onMounted(loadRelease)
 
-const logo = '/reclarify/logo.svg'
-const editorShot = '/reclarify/app_editor.png'
+const logo = `${import.meta.env.BASE_URL}reclarify/logo.svg`
+const editorShot = `${import.meta.env.BASE_URL}reclarify/app_editor.png`
 
 const flow = [
 	{

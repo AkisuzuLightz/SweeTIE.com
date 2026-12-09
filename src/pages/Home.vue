@@ -106,7 +106,7 @@ const router = useRouter()
 const projects = [
 	{
 		title: 'Reclarify · PDF 色阶工具',
-		image: '/reclarify/app_editor.png',
+		image: `${import.meta.env.BASE_URL}reclarify/app_editor.png`,
 		desc: '把 PDF 逐页渲染成图片、调亮度色阶、再合并回新 PDF 的桌面工具。给扫描件统一提对比、去灰底，输出干净、可打印的 PDF，Windows 上解压即用。',
 		tags: ['桌面应用', 'Python', '开源'],
 		to: '/reclarify',
@@ -114,7 +114,7 @@ const projects = [
 	},
 	{
 		title: '本站 · SweeTIE.com',
-		image: '/icons/site-preview.png',
+		image: `${import.meta.env.BASE_URL}icons/site-preview.png`,
 		desc: '你正在看的这个站点——我的个人主页与项目集。同样是 vibe coding 出来的小屎堆，视觉来自朋友的 Pixelium 像素组件库，还在持续变臭。',
 		tags: ['Vue 3', 'Vite', '像素风'],
 		href: 'https://github.com/AkisuzuLightz/SweeTIE.com',
