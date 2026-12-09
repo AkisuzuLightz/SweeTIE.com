@@ -74,7 +74,7 @@
 			<div class="section-head">
 				<Tag variant="plain" theme="primary" size="small" shape="rect">ABOUT</Tag>
 				<h2>关于</h2>
-				<p>关于我，和这个网站。</p>
+				<p>关于我，和我的朋友们。</p>
 			</div>
 
 			<div class="feature-grid">
@@ -92,13 +92,13 @@
 				<div class="home-author-text">
 					<h3>AkisuzuLightz</h3>
 					<p>
-						我是 AkisuzuLightz，这个站点的作者。我的项目都是<b>vibe coding</b> 写出来的——靠着感觉和热情，边想边做。
-						本站视觉所用的 <b>Pixelium 像素组件库</b>，是我的朋友
-						<a href="https://github.com/shika-works/" target="_blank">shika-works</a> 写的，非常感谢！
+						我是 AkisuzuLightz，一个爱折腾的个人开发者。我的项目都是<b>vibe coding</b> 写出来的——靠着感觉和热情，边想边做。
+						一路走来多亏了朋友们，尤其是 <b>鹿鹿子</b>：本站视觉所用的
+						<b>Pixelium 像素组件库</b>就是 TA 的作品，非常感谢！
 					</p>
 					<div class="home-author-links">
 						<a href="https://github.com/AkisuzuLightz" target="_blank">我的 GitHub ↗</a>
-						<a href="https://github.com/shika-works/" target="_blank">shika-works ↗</a>
+						<a href="https://github.com/shika-works/" target="_blank">鹿鹿子 ↗</a>
 						<a href="https://shika-works.github.io/pixelium-design/" target="_blank">Pixelium 组件库 ↗</a>
 					</div>
 				</div>
@@ -125,10 +125,10 @@ const projects = [
 	{
 		title: '本站 · SweeTIE.com',
 		image: '/icons/site-preview.png',
-		desc: '你正在看的这个站点——我的个人主页与项目集。用 Vue 3 + Vite 亲手搭起来，视觉来自朋友的 Pixelium 像素组件库，还在持续变好。',
+		desc: '你正在看的这个站点——我的个人主页与项目集。同样是 vibe coding 出来的一砖一瓦，视觉来自朋友的 Pixelium 像素组件库，还在持续变好。',
 		tags: ['Vue 3', 'Vite', '像素风'],
-		href: 'https://github.com/AkisuzuLightz',
-		actionLabel: '在 GitHub 找到我'
+		href: 'https://github.com/AkisuzuLightz/SweeTIE.com',
+		actionLabel: '本站 GitHub 仓库'
 	}
 ]
 
@@ -149,12 +149,12 @@ const about = [
 	{
 		icon: '🎨',
 		title: '感谢 Pixelium',
-		desc: '本站视觉由 Pixelium 像素组件库驱动，它是我的朋友 shika-works 的作品。'
+		desc: '本站视觉由 Pixelium 像素组件库驱动，它是我的好朋友鹿鹿子的作品。'
 	},
 	{
-		icon: '🧭',
-		title: '这个网站',
-		desc: 'SweeTIE.com 是个人主页与项目集，内容会慢慢补充，敬请期待。'
+		icon: '🤝',
+		title: '和朋友们',
+		desc: '一路走来离不开朋友的帮忙与灵感，这个关于页也献给一起折腾的大家。'
 	}
 ]
 </script>
