@@ -1,5 +1,7 @@
 <template>
 	<header class="nav">
+		<a class="brand-title" href="#/">SweeTIE.com</a>
+
 		<nav class="nav-links">
 			<RouterLink class="nav-link" to="/">
 				<svg class="nav-ico" viewBox="0 0 8 8" aria-hidden="true">

@@ -77,16 +77,6 @@
 				<p>关于我，和我的朋友们。</p>
 			</div>
 
-			<div class="feature-grid">
-				<Card v-for="item in about" :key="item.title" class="feature" shape="round">
-					<div class="feature-body">
-						<span class="feature-icon" aria-hidden="true">{{ item.icon }}</span>
-						<h3>{{ item.title }}</h3>
-						<p>{{ item.desc }}</p>
-					</div>
-				</Card>
-			</div>
-
 			<div class="home-author">
 				<div class="home-author-avatar" aria-hidden="true">🦌</div>
 				<div class="home-author-text">
@@ -139,22 +129,4 @@ function goProjects() {
 function scrollToAbout() {
 	document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
 }
-
-const about = [
-	{
-		icon: '🧑‍💻',
-		title: 'vibe coding',
-		desc: '我的项目都是凭着感觉、伴着热情边想边写出来的——这就是 vibe coding。'
-	},
-	{
-		icon: '🎨',
-		title: '感谢 Pixelium',
-		desc: '本站视觉由 Pixelium 像素组件库驱动，它是我的好朋友鹿鹿子的作品。'
-	},
-	{
-		icon: '🤝',
-		title: '和朋友们',
-		desc: '一路走来离不开朋友的帮忙与灵感，这个关于页也献给一起折腾的大家。'
-	}
-]
 </script>
