@@ -13,6 +13,8 @@ const libraryRoot = path.resolve(root, '../pixelium-design-0.2.3-alpha/packages/
 const localeRoot = path.resolve(root, '../pixelium-design-0.2.3-alpha/packages/locale/src')
 
 export default defineConfig({
+	// Project pages are served from https://<user>.github.io/SweeTIE.com/
+	base: '/SweeTIE.com/',
 	plugins: [
 		Vue(),
 		VueJsx(),
