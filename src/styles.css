@@ -290,12 +290,12 @@ h3 {
 .section-head h2 {
 	position: relative;
 	margin: 0 0 10px;
-	padding-top: 18px;
+	padding-top: 26px;
 	font-size: clamp(1.4rem, 3vw, 2rem);
 	line-height: 1.3;
 }
 
-/* A short pixel accent above each section title — keeps sections distinct
+/* A long thin gray rule above each section title — separates sections
    now that decorative label tags are gone. */
 .section-head h2::before {
 	content: '';
@@ -303,10 +303,9 @@ h3 {
 	top: 0;
 	left: 50%;
 	transform: translateX(-50%);
-	width: 28px;
-	height: 4px;
-	background: var(--px-primary-6);
-	border-radius: 1px;
+	width: min(480px, 80%);
+	height: 1px;
+	background: var(--page-line);
 }
 
 .section-head p {
@@ -611,6 +610,17 @@ html.dark .rc-logo {
 	filter: brightness(1.08);
 }
 
+/* Disabled download button (unsupported OS): gray, non-interactive. */
+.rc-btn-disabled,
+.rc-btn:disabled {
+	background: var(--page-line) !important;
+	border-color: var(--page-line) !important;
+	color: var(--page-muted) !important;
+	cursor: not-allowed;
+	filter: none !important;
+	transform: none !important;
+}
+
 .rc-btn-outline {
 	background: transparent;
 	color: var(--page-fg);
@@ -679,6 +689,15 @@ html.dark .rc-logo {
 	font-size: 13px;
 	line-height: 1.7;
 	color: var(--page-muted);
+}
+
+/* Arrow connector between steps. */
+.rc-step-arrow {
+	align-self: center;
+	font-size: 18px;
+	line-height: 1;
+	color: var(--page-muted);
+	opacity: 0.6;
 }
 
 /* ---------- Home: projects + about ---------- */

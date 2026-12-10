@@ -4,7 +4,7 @@
 		<section class="hero">
 			<h1>
 				你好，这里是
-				<span class="hero-accent">SweeTIE.com</span>
+				<Typewriter class="hero-accent" :text="welcomeText" :type-speed="110" caret-text="▌" />
 			</h1>
 
 			<p class="hero-lead">
@@ -95,9 +95,12 @@
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { Button, Card, Space, Tag } from '@pixelium/web-vue'
+import { Button, Card, Space, Tag, Typewriter } from '@pixelium/web-vue'
 
 const router = useRouter()
+
+// Typed out on the hero heading.
+const welcomeText = [{ type: 'type' as const, text: 'SweeTIE.com' }]
 
 const projects = [
 	{

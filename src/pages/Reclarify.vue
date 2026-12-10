@@ -1,10 +1,7 @@
 <template>
 	<main class="reclarify">
 		<section class="rc-hero">
-			<div class="rc-tags">
-				<Tag variant="outline" theme="success" shape="round" size="small">PDF 色阶工具</Tag>
-				<Tag variant="outline" theme="info" shape="round" size="small">{{ version }}</Tag>
-			</div>
+			<Tag variant="outline" theme="success" shape="round" size="small">PDF 色阶工具 · {{ version }}</Tag>
 
 			<div class="rc-brand">
 				<div class="rc-logo-wrap">
@@ -20,10 +17,16 @@
 
 			<div class="rc-actions">
 				<div class="rc-download-group">
-					<button type="button" class="rc-btn rc-btn-primary" @click="download">
+					<button
+						type="button"
+						class="rc-btn rc-btn-primary"
+						:class="{ 'rc-btn-disabled': !isSupported }"
+						:disabled="!isSupported"
+						@click="download"
+					>
 						{{ downloadLabel }}
 					</button>
-					<a class="rc-other-versions" :href="releasesUrl" target="_blank">其他版本</a>
+					<a class="rc-other-versions" :href="releasesUrl" target="_blank">所有版本</a>
 				</div>
 				<a class="rc-btn rc-btn-outline" href="https://github.com/AkisuzuLightz/Reclarify" target="_blank"
 					>前往 GitHub</a
@@ -77,31 +80,41 @@
 
 		<section class="section rc-howto">
 			<div class="section-head">
-				<h2>怎么用</h2>
+				<h2>使用方法</h2>
+				<p>四步搞定：打开、调色、渲染、保存。</p>
 			</div>
 
 			<div class="rc-steps">
-				<div v-for="(step, i) in steps" :key="i" class="rc-step">
-					<span class="rc-step-no">{{ i + 1 }}</span>
-					<div>
-						<h3>{{ step.title }}</h3>
-						<p>{{ step.desc }}</p>
+				<template v-for="(step, i) in steps" :key="i">
+					<div class="rc-step">
+						<span class="rc-step-no">{{ i + 1 }}</span>
+						<div>
+							<h3>{{ step.title }}</h3>
+							<p>{{ step.desc }}</p>
+						</div>
 					</div>
-				</div>
+					<div v-if="i < steps.length - 1" class="rc-step-arrow" aria-hidden="true">↓</div>
+				</template>
 			</div>
 		</section>
 
 		<section class="section cta">
-			<Card shape="rect">
+			<Card shape="round">
 				<div class="cta-body">
 					<h2>就绪，解压即用</h2>
 					<p>仅支持 Windows 10 / 11（64 位），无需安装。开源项目，欢迎 Star 与反馈。</p>
 					<div class="rc-actions">
 						<div class="rc-download-group">
-							<button type="button" class="rc-btn rc-btn-primary" @click="download">
+							<button
+								type="button"
+								class="rc-btn rc-btn-primary"
+								:class="{ 'rc-btn-disabled': !isSupported }"
+								:disabled="!isSupported"
+								@click="download"
+							>
 								{{ downloadLabel }}
 							</button>
-							<a class="rc-other-versions" :href="releasesUrl" target="_blank">其他版本</a>
+							<a class="rc-other-versions" :href="releasesUrl" target="_blank">所有版本</a>
 						</div>
 						<a class="rc-btn rc-btn-outline" href="https://github.com/AkisuzuLightz/Reclarify" target="_blank"
 							>查看源码</a
@@ -133,11 +146,16 @@ type OsKey = 'windows' | 'macos' | 'linux' | 'unknown'
 type ArchKey = 'x64' | 'arm64' | 'x86' | 'unknown'
 
 function detectOs(): OsKey {
+	const nav = navigator as Navigator & { userAgentData?: { platform?: string } }
+	const uaData = (nav.userAgentData?.platform || '').toLowerCase()
 	const ua = navigator.userAgent.toLowerCase()
 	const plat = (navigator.platform || '').toLowerCase()
-	if (/windows|win32|win64/.test(ua) || plat.startsWith('win')) return 'windows'
-	if (/mac os|macintosh|macintel/.test(ua) || plat.includes('mac')) return 'macos'
-	if (/linux|x11/.test(ua) || plat.includes('linux')) return 'linux'
+	const hay = `${uaData} ${ua} ${plat}`
+	// Check non-Windows first so a stale "Win32" platform can't override an
+	// explicit Mac/Linux user agent.
+	if (/mac os|macintosh|macintel|\bmac\b/.test(hay)) return 'macos'
+	if (/linux|x11|android/.test(hay)) return 'linux'
+	if (/windows|win32|win64|\bwin\b/.test(hay)) return 'windows'
 	return 'unknown'
 }
 
@@ -185,8 +203,12 @@ function pickAsset(): ReleaseAsset | null {
 
 const isSupported = computed(() => os === 'windows')
 
+// Supported: "下载 Windows x64 版". Unsupported: explain that only Windows
+// 10/11 (64-bit) is available, so the button reads as an explanation and is disabled.
 const downloadLabel = computed(() =>
-	isSupported.value ? `下载 ${osLabel.value} 版` : `查看 ${osLabel.value} 可用版本`
+	isSupported.value
+		? `下载 ${osLabel.value} 版`
+		: '仅支持 Windows 10 / 11（64 位）'
 )
 
 function triggerDownload(url: string) {
