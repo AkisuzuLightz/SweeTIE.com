@@ -44,6 +44,7 @@
 
 		<section class="section">
 			<div class="section-head">
+				<Divider class="section-rule" variant="dotted" :size="2" />
 				<h2>三步，收进一个窗口</h2>
 				<p>
 					过去给 PDF 逐页调色阶，要先拆成图片、用 Photoshop 等大型软件逐页调整，再合并回 PDF——步骤多到抓狂。Reclarify 把这一整套收进一个应用。
@@ -63,6 +64,7 @@
 
 		<section class="section">
 			<div class="section-head">
+				<Divider class="section-rule" variant="dotted" :size="2" />
 				<h2>为整理扫描件而设计</h2>
 				<p>只动亮度，不动颜色；所见即所得。</p>
 			</div>
@@ -80,6 +82,7 @@
 
 		<section class="section rc-howto">
 			<div class="section-head">
+				<Divider class="section-rule" variant="dotted" :size="2" />
 				<h2>使用方法</h2>
 				<p>四步搞定：打开、调色、渲染、保存。</p>
 			</div>
@@ -93,7 +96,9 @@
 							<p>{{ step.desc }}</p>
 						</div>
 					</div>
-					<div v-if="i < steps.length - 1" class="rc-step-arrow" aria-hidden="true">↓</div>
+					<div v-if="i < steps.length - 1" class="rc-step-arrow" aria-hidden="true">
+						<ChevronUpIcon class="rc-step-arrow-ico" />
+					</div>
 				</template>
 			</div>
 		</section>
@@ -128,7 +133,9 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { Card, Tag } from '@pixelium/web-vue'
+import { Card, Divider, Tag } from '@pixelium/web-vue'
+// The library's own pixel chevron icon (its internal ChevronUp uses the same asset).
+import ChevronUpIcon from '@hackernoon/pixel-icon-library/icons/SVG/regular/chevron-up.svg'
 
 const REPO = 'AkisuzuLightz/Reclarify'
 const releasesUrl = `https://github.com/${REPO}/releases`
