@@ -42,9 +42,10 @@
 			</Card>
 		</section>
 
+		<Divider class="section-rule" variant="solid" :size="2" />
+
 		<section class="section">
 			<div class="section-head">
-				<Divider class="section-rule" variant="dotted" :size="4" />
 				<h2>三步，收进一个窗口</h2>
 				<p>
 					过去给 PDF 逐页调色阶，要先拆成图片、用 Photoshop 等大型软件逐页调整，再合并回 PDF——步骤多到抓狂。Reclarify 把这一整套收进一个应用。
@@ -62,9 +63,10 @@
 			</div>
 		</section>
 
+		<Divider class="section-rule" variant="solid" :size="2" />
+
 		<section class="section">
 			<div class="section-head">
-				<Divider class="section-rule" variant="dotted" :size="4" />
 				<h2>为整理扫描件而设计</h2>
 				<p>只动亮度，不动颜色；所见即所得。</p>
 			</div>
@@ -80,9 +82,10 @@
 			</div>
 		</section>
 
+		<Divider class="section-rule" variant="solid" :size="2" />
+
 		<section class="section rc-howto">
 			<div class="section-head">
-				<Divider class="section-rule" variant="dotted" :size="4" />
 				<h2>使用方法</h2>
 				<p>四步搞定：打开、调色、渲染、保存。</p>
 			</div>
