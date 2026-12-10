@@ -21,7 +21,7 @@
 		<!-- Part 2: 项目 -->
 		<section id="works" class="section">
 			<div class="section-head">
-				<Divider class="section-rule" variant="dotted" :size="2" />
+				<Divider class="section-rule" variant="dotted" :size="4" />
 				<h2>项目</h2>
 				<p>我做过、以及在做的几样东西。</p>
 			</div>
@@ -70,7 +70,7 @@
 		<!-- Part 3: 关于 -->
 		<section id="about" class="section">
 			<div class="section-head">
-				<Divider class="section-rule" variant="dotted" :size="2" />
+				<Divider class="section-rule" variant="dotted" :size="4" />
 				<h2>关于</h2>
 				<p>关于我，和我的朋友们。</p>
 			</div>

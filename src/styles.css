@@ -288,10 +288,10 @@ h3 {
 }
 
 /* Library Divider used as a pixel dotted rule above each section title.
-   Extra gap below the rule ("分割线和下方分节标题的距离稍稍拉大"). */
+   Gap below the rule tripled to the title. */
 .section-rule {
 	width: min(320px, 60%);
-	margin: 0 auto 22px;
+	margin: 0 auto 66px;
 }
 
 .section-head h2 {
@@ -683,20 +683,24 @@ html.dark .rc-logo {
 	color: var(--page-muted);
 }
 
-/* Arrow connector between steps — library pixel chevron, rotated to point down. */
+/* Arrow connector between steps — pixel down-arrow supplied by the project. */
 .rc-step-arrow {
 	align-self: center;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	opacity: 0.7;
+	opacity: 0.75;
 }
 
-.rc-step-arrow-ico {
-	width: 26px;
-	height: 26px;
-	transform: rotate(180deg);
-	fill: var(--page-muted);
+.rc-step-arrow-img {
+	width: 16px;
+	height: 18px;
+	image-rendering: pixelated;
+}
+
+html.dark .rc-step-arrow-img {
+	filter: invert(1);
+	opacity: 0.9;
 }
 
 /* ---------- Home: projects + about ---------- */
