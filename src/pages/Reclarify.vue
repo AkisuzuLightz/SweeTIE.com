@@ -1,7 +1,10 @@
 <template>
 	<main class="reclarify">
 		<section class="rc-hero">
-			<Tag variant="outline" theme="success" shape="round" size="small">PDF 色阶工具 · {{ version }}</Tag>
+			<div class="rc-tags">
+				<Tag variant="outline" theme="success" shape="round" size="small">PDF 色阶工具</Tag>
+				<Tag variant="outline" theme="info" shape="round" size="small">{{ version }}</Tag>
+			</div>
 
 			<div class="rc-brand">
 				<div class="rc-logo-wrap">
@@ -38,7 +41,6 @@
 
 		<section class="section">
 			<div class="section-head">
-				<Tag variant="plain" theme="primary" size="small" shape="rect">WHY</Tag>
 				<h2>三步，收进一个窗口</h2>
 				<p>
 					过去给 PDF 逐页调色阶，要先拆成图片、用 Photoshop 等大型软件逐页调整，再合并回 PDF——步骤多到抓狂。Reclarify 把这一整套收进一个应用。
@@ -58,7 +60,6 @@
 
 		<section class="section">
 			<div class="section-head">
-				<Tag variant="plain" theme="sakura" size="small" shape="rect">FEATURES</Tag>
 				<h2>为整理扫描件而设计</h2>
 				<p>只动亮度，不动颜色；所见即所得。</p>
 			</div>
@@ -76,7 +77,6 @@
 
 		<section class="section rc-howto">
 			<div class="section-head">
-				<Tag variant="plain" theme="info" size="small" shape="rect">HOW TO</Tag>
 				<h2>怎么用</h2>
 			</div>
 

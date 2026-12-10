@@ -37,6 +37,34 @@ function main() {
 	cpSync(dist, deploy, { recursive: true })
 	writeFileSync(path.join(deploy, '.nojekyll'), '')
 
+	// GitHub Pages 404 fallback: serve the SPA for unknown deep paths, and
+	// translate a real path (e.g. /SweeTIE.com/home) into the hash route so
+	// `/home` (no '#') lands on the homepage too.
+	const base = (process.env.PUBLIC_BASE || '/SweeTIE.com/').replace(/\/$/, '')
+	const notFoundHtml = `<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<title>SweeTIE.com</title>
+		<script>
+			(function () {
+				var base = ${JSON.stringify(base)}
+				var path = location.pathname.slice(base.length) || '/'
+				var hash = location.hash.replace(/^#/, '')
+				if (!hash) {
+					// Map real path -> hash route (e.g. /home -> #/, /reclarify -> #/reclarify)
+					location.replace(base + '/#' + (path === '/home' || path === '/home/' ? '/' : path))
+				}
+			})()
+		</script>
+	</head>
+	<body>
+		<div id="app"></div>
+	</body>
+</html>
+`
+	writeFileSync(path.join(deploy, '404.html'), notFoundHtml)
+
 	// Fresh orphan commit on gh-pages.
 	const git = (args) => run('git', args, { cwd: deploy })
 	git(['init', '-q'])

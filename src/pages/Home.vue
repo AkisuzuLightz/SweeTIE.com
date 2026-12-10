@@ -2,8 +2,6 @@
 	<main id="top">
 		<!-- Part 1: Welcome -->
 		<section class="hero">
-			<Tag variant="outline" theme="success" shape="round" size="small">欢迎来访 · Welcome</Tag>
-
 			<h1>
 				你好，这里是
 				<span class="hero-accent">SweeTIE.com</span>
@@ -23,7 +21,6 @@
 		<!-- Part 2: 项目 -->
 		<section id="works" class="section">
 			<div class="section-head">
-				<Tag variant="plain" theme="sakura" size="small" shape="rect">PROJECTS</Tag>
 				<h2>项目</h2>
 				<p>我做过、以及在做的几样东西。</p>
 			</div>
@@ -72,7 +69,6 @@
 		<!-- Part 3: 关于 -->
 		<section id="about" class="section">
 			<div class="section-head">
-				<Tag variant="plain" theme="primary" size="small" shape="rect">ABOUT</Tag>
 				<h2>关于</h2>
 				<p>关于我，和我的朋友们。</p>
 			</div>

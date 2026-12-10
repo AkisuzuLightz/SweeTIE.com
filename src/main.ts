@@ -9,10 +9,13 @@ import '../../pixelium-design-0.2.3-alpha/packages/web-vue/lib/share/style/font.
 import './styles.css'
 
 const router = createRouter({
-	history: createWebHashHistory(),
+	history: createWebHashHistory(import.meta.env.BASE_URL),
 	routes: [
-		{ path: '/', name: 'home', component: Home, meta: { title: 'SweeTIE.com' } },
-		{ path: '/reclarify', name: 'reclarify', component: Reclarify, meta: { title: 'Reclarify · SweeTIE.com' } }
+		// `/home` (hash) resolves to the same homepage as `/`.
+		{ path: '/', alias: ['/home'], name: 'home', component: Home, meta: { title: 'SweeTIE.com' } },
+		{ path: '/reclarify', name: 'reclarify', component: Reclarify, meta: { title: 'Reclarify · SweeTIE.com' } },
+		// Unknown paths fall back to the homepage.
+		{ path: '/:pathMatch(.*)*', redirect: '/' }
 	],
 	scrollBehavior() {
 		return { top: 0 }
