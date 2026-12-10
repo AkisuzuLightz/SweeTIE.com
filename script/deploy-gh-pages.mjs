@@ -37,6 +37,14 @@ function main() {
 	cpSync(dist, deploy, { recursive: true })
 	writeFileSync(path.join(deploy, '.nojekyll'), '')
 
+	// Defensive .gitignore on the deployed branch too: even though gh-pages is
+	// build output, if anyone ever runs `git add -A` here it must NOT pick up
+	// node_modules/dist. (Root cause of a past accident.)
+	writeFileSync(
+		path.join(deploy, '.gitignore'),
+		'node_modules/\ndist/\ndist-single/\n.env\n.env.*\n*.log\n'
+	)
+
 	// GitHub Pages 404 fallback: serve the SPA for unknown deep paths, and
 	// translate a real path (e.g. /SweeTIE.com/home) into the hash route so
 	// `/home` (no '#') lands on the homepage too.
@@ -81,6 +89,16 @@ function main() {
 	git(['push', '-f', 'origin', BRANCH])
 
 	rmSync(deploy, { recursive: true, force: true })
+
+	// Safety: never leave the working repo checked out on gh-pages. If it
+	// somehow ended up there, switch back to main.
+	const cur = spawnSync('git', ['branch', '--show-current'], { cwd: root, encoding: 'utf8' })
+	const branch = (cur.stdout || '').trim()
+	if (branch === BRANCH) {
+		run('git', ['checkout', 'main'])
+		console.log('（已切回 main 分支）')
+	}
+
 	console.log('\n✅ 部署完成。稍等 1–2 分钟，访问 https://akisuzulightz.github.io/SweeTIE.com/')
 }
 
