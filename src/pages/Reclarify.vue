@@ -70,12 +70,13 @@
 			<div ref="pinWrap" class="rc-curtain-pin">
 				<Card shape="round" class="rc-figure-card">
 					<figure ref="curtainEl" class="rc-curtain">
-						<img class="rc-curtain-base" :src="fig1Src" alt="没有 Reclarify：拆分 → 用 Photoshop 逐页调整 → 合并" />
+						<img class="rc-curtain-base" :src="fig1Src" alt="没有 Reclarify：拆分 → 用 Photoshop 逐页调整 → 合并" @load="onFigLoad" />
 						<img
 							class="rc-curtain-top"
 							:src="fig2Src"
 							alt="用 Reclarify：一个应用程序搞定"
 							:style="{ clipPath: `inset(0 ${(1 - reveal) * 100}% 0 0)` }"
+							@load="onFigLoad"
 						/>
 						<!-- Boundary marker at the true wipe edge (fig2's right edge): gray
 						     solid line + a carousel-style right indicator, moving with progress. -->
@@ -352,33 +353,47 @@ async function loadRelease() {
 	}
 }
 
+// Build (or refresh) the pinned ScrollTrigger after layout + images settle.
+let figsLoaded = 0
+function initScrollTrigger() {
+	if (!pinSection.value || !carouselSection.value) return
+	if (stInstance) {
+		stInstance.refresh()
+		return
+	}
+	stInstance = ScrollTrigger.create({
+		trigger: carouselSection.value,
+		start: 'bottom top',
+		end: `+=${PIN_DISTANCE}`,
+		pin: pinSection.value,
+		pinSpacing: true,
+		scrub: true,
+		onUpdate: (self) => {
+			reveal.value = self.progress
+		}
+	})
+}
+// Wait until both curtain images have loaded (their height determines the pin
+// position). Until then the images are 0-height and ScrollTrigger would mismeasure.
+function onFigLoad() {
+	figsLoaded++
+	if (figsLoaded >= 2) {
+		nextTick(initScrollTrigger)
+	}
+}
+
 onMounted(() => {
 	loadRelease()
 	restartCarousel()
 	readThemeClass()
-	// Watch the theme class on <html> (toggled by the shared NavBar) so the
-	// curtain figures swap to their dark variants live.
 	themeObserver = new MutationObserver(readThemeClass)
 	themeObserver.observe(document.documentElement, {
 		attributes: true,
 		attributeFilter: ['class']
 	})
+	// Also init on nextTick in case images are cached (already loaded, no @load fires).
 	nextTick(() => {
-		if (!pinSection.value || !carouselSection.value) return
-		// Trigger as soon as the hero carousel leaves the viewport (its bottom
-		// reaches the viewport top), then pin the WHOLE section while scroll
-		// scrubs the wipe 0→1. Reverses naturally when scrolling back up.
-		stInstance = ScrollTrigger.create({
-			trigger: carouselSection.value,
-			start: 'bottom top',
-			end: `+=${PIN_DISTANCE}`,
-			pin: pinSection.value,
-			pinSpacing: true,
-			scrub: true,
-			onUpdate: (self) => {
-				reveal.value = self.progress
-			}
-		})
+		initScrollTrigger()
 	})
 })
 
