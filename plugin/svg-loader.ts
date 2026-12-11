@@ -32,7 +32,7 @@ export default function svgLoader(
 
 			let svg
 			try {
-				svg = await readFile(id, 'utf-8')
+				svg = await readFile(path, 'utf-8')
 			} catch (error) {
 				console.warn(`[Svg-Loader] this svg cannot be transformed: ${id}`)
 				console.warn(error)

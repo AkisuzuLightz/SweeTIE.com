@@ -15,41 +15,80 @@
 				适合整理扫描件和电子版文档：统一提对比、去掉灰底，输出干净、可打印的 PDF。
 			</p>
 
-			<div class="rc-actions">
-				<div class="rc-download-group">
-					<button
-						type="button"
-						class="rc-btn rc-btn-primary"
-						:class="{ 'rc-btn-disabled': !isSupported }"
-						:disabled="!isSupported"
-						@click="download"
-					>
-						{{ downloadLabel }}
-					</button>
-					<a class="rc-other-versions" :href="releasesUrl" target="_blank">所有版本</a>
-				</div>
-				<a class="rc-btn rc-btn-outline" href="https://github.com/AkisuzuLightz/Reclarify" target="_blank"
-					>前往 GitHub</a
-				>
-			</div>
+			<DownloadActions
+				:is-supported="isSupported"
+				:download-label="downloadLabel"
+				:releases-url="releasesUrl"
+				@download="download"
+			/>
 
-			<p v-if="note" class="rc-download-note">{{ note }}</p>
 		</section>
 
-		<section class="section rc-shot-section">
+		<section class="section rc-shot-section" ref="carouselSection">
 			<Card shape="round" class="rc-shot-card">
-				<img class="rc-shot" :src="editorShot" alt="Reclarify 主界面：左侧缩略图、中间预览、右侧色阶调节" />
+				<div class="rc-carousel" :aria-label="`Reclarify 界面：${shots[activeShot].label}`">
+					<img
+						v-for="(s, i) in shots"
+						:key="s.src"
+						class="rc-shot rc-carousel-img"
+						:class="{ active: i === activeShot }"
+						:src="s.src"
+						:alt="`Reclarify 界面：${s.label}`"
+					/>
+					<button class="rc-carousel-nav prev" type="button" aria-label="上一张" @click="prevShot">
+						<span class="rc-nav-ico" :style="maskStyle(angleLeft)" aria-hidden="true"></span>
+					</button>
+					<button class="rc-carousel-nav next" type="button" aria-label="下一张" @click="nextShot">
+						<span class="rc-nav-ico" :style="maskStyle(angleRight)" aria-hidden="true"></span>
+					</button>
+					<div class="rc-carousel-dots" role="tablist">
+						<button
+							v-for="(s, i) in shots"
+							:key="'dot-' + i"
+							type="button"
+							class="rc-carousel-dot"
+							:class="{ active: i === activeShot }"
+							:aria-label="s.label"
+							@click="gotoShot(i)"
+						></button>
+					</div>
+				</div>
 			</Card>
 		</section>
 
 		<Divider class="section-rule" variant="solid" :size="2" />
 
-		<section class="section">
+		<section class="section rc-pinned-section" ref="pinSection">
 			<div class="section-head">
 				<h2>三步，收进一个窗口</h2>
 				<p>
 					过去给 PDF 逐页调色阶，要先拆成图片、用 Photoshop 等大型软件逐页调整，再合并回 PDF——步骤多到抓狂。Reclarify 把这一整套收进一个应用。
 				</p>
+			</div>
+
+			<!-- GSAP ScrollTrigger pins the WHOLE section while scroll drives fig1→fig2. -->
+			<div ref="pinWrap" class="rc-curtain-pin">
+				<Card shape="round" class="rc-figure-card">
+					<figure ref="curtainEl" class="rc-curtain">
+						<img class="rc-curtain-base" :src="fig1Src" alt="没有 Reclarify：拆分 → 用 Photoshop 逐页调整 → 合并" />
+						<img
+							class="rc-curtain-top"
+							:src="fig2Src"
+							alt="用 Reclarify：一个应用程序搞定"
+							:style="{ clipPath: `inset(0 ${(1 - reveal) * 100}% 0 0)` }"
+						/>
+						<!-- Boundary marker at the true wipe edge (fig2's right edge): gray
+						     solid line + a carousel-style right indicator, moving with progress. -->
+						<div
+							v-show="reveal > 0.001 && reveal < 0.999"
+							class="rc-curtain-edge"
+							:style="{ left: `${reveal * 100}%` }"
+							aria-hidden="true"
+						>
+							<span class="rc-curtain-arrow" :style="{ '--ico': `url(${angleRight})` }" aria-hidden="true"></span>
+						</div>
+					</figure>
+				</Card>
 			</div>
 
 			<div class="feature-grid">
@@ -111,23 +150,13 @@
 				<div class="cta-body">
 					<h2>就绪，解压即用</h2>
 					<p>仅支持 Windows 10 / 11（64 位），无需安装。开源项目，欢迎 Star 与反馈。</p>
-					<div class="rc-actions">
-						<div class="rc-download-group">
-							<button
-								type="button"
-								class="rc-btn rc-btn-primary"
-								:class="{ 'rc-btn-disabled': !isSupported }"
-								:disabled="!isSupported"
-								@click="download"
-							>
-								{{ downloadLabel }}
-							</button>
-							<a class="rc-other-versions" :href="releasesUrl" target="_blank">所有版本</a>
-						</div>
-						<a class="rc-btn rc-btn-outline" href="https://github.com/AkisuzuLightz/Reclarify" target="_blank"
-							>查看源码</a
-						>
-					</div>
+					<DownloadActions
+						:is-supported="isSupported"
+						:download-label="downloadLabel"
+						:releases-url="releasesUrl"
+						github-label="查看源码"
+						@download="download"
+					/>
 				</div>
 			</Card>
 		</section>
@@ -135,10 +164,83 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Card, Divider, Tag } from '@pixelium/web-vue'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import DownloadActions from '../components/DownloadActions.vue'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const downArrow = `${import.meta.env.BASE_URL}icons/pixel-down-arrow.svg`
+const fig1 = `${import.meta.env.BASE_URL}reclarify/fig1.png`
+const fig2 = `${import.meta.env.BASE_URL}reclarify/fig2.png`
+// Dark-mode variants (inverted brightness) for the curtain figures.
+const fig1Dark = `${import.meta.env.BASE_URL}reclarify/fig1-dark.png`
+const fig2Dark = `${import.meta.env.BASE_URL}reclarify/fig2-dark.png`
+
+// Reactive dark-mode state: the site theme is applied as a `dark`/`light`
+// class on <html> by the shared NavBar, so watch that class.
+const isDark = ref(false)
+let themeObserver: MutationObserver | null = null
+function readThemeClass() {
+	isDark.value = document.documentElement.classList.contains('dark')
+}
+
+// Pixel icons from the component library's icon set (@hackernoon/pixel-icon-library),
+// used as CSS masks so they inherit currentColor and match the pixel style.
+const arrowRight = `${import.meta.env.BASE_URL}icons/arrow-right.svg`
+const angleLeft = `${import.meta.env.BASE_URL}icons/angle-left.svg`
+const angleRight = `${import.meta.env.BASE_URL}icons/angle-right.svg`
+
+// Helper: build an inline mask style for a pixel icon URL.
+function maskStyle(url: string) {
+	return { maskImage: `url(${url})`, WebkitMaskImage: `url(${url})` }
+}
+
+// Curtain figures pick the dark (inverted) variant when the site is dark.
+const fig1Src = computed(() => (isDark.value ? fig1Dark : fig1))
+const fig2Src = computed(() => (isDark.value ? fig2Dark : fig2))
+
+// ---- hero screenshot carousel: 启动 → 编辑 → 完成 ----
+const shots = [
+	{ label: '启动', src: `${import.meta.env.BASE_URL}reclarify/app_start.png` },
+	{ label: '编辑', src: `${import.meta.env.BASE_URL}reclarify/app_editor.png` },
+	{ label: '完成', src: `${import.meta.env.BASE_URL}reclarify/app_done.png` }
+]
+const activeShot = ref(0)
+let carouselTimer: ReturnType<typeof setInterval> | null = null
+
+function gotoShot(i: number) {
+	activeShot.value = (i + shots.length) % shots.length
+	restartCarousel()
+}
+function prevShot() {
+	gotoShot(activeShot.value - 1)
+}
+function nextShot() {
+	gotoShot(activeShot.value + 1)
+}
+function restartCarousel() {
+	if (carouselTimer) clearInterval(carouselTimer)
+	carouselTimer = setInterval(() => {
+		activeShot.value = (activeShot.value + 1) % shots.length
+	}, 2000)
+}
+
+// ---- curtain figure: pinned scroll-jack via GSAP ScrollTrigger (approach B) ----
+// ScrollTrigger pins the figure when it reaches the viewport center and scrubs
+// `reveal` 0→1 as the user keeps scrolling — so the page is locked/pinned on it,
+// the wipe advances only as you push, and it reverses when you scroll back.
+const curtainEl = ref<HTMLElement | null>(null)
+const pinWrap = ref<HTMLElement | null>(null)
+const pinSection = ref<HTMLElement | null>(null)
+const carouselSection = ref<HTMLElement | null>(null)
+const reveal = ref(0)
+let stInstance: ScrollTrigger | null = null
+const PIN_DISTANCE = 900 // px of extra scroll the pinned section occupies (how long you "push")
+
+
 
 const REPO = 'AkisuzuLightz/Reclarify'
 const releasesUrl = `https://github.com/${REPO}/releases`
@@ -149,7 +251,6 @@ type ReleaseAsset = { name: string; browser_download_url: string }
 // Falls back to a known version if the request fails (offline / rate limit).
 const version = ref('v0.3.3')
 const assets = ref<ReleaseAsset[]>([])
-const note = ref('')
 
 // ---- current system detection ----
 type OsKey = 'windows' | 'macos' | 'linux' | 'unknown'
@@ -213,13 +314,8 @@ function pickAsset(): ReleaseAsset | null {
 
 const isSupported = computed(() => os === 'windows')
 
-// Supported: "下载 Windows x64 版". Unsupported: explain that only Windows
-// 10/11 (64-bit) is available, so the button reads as an explanation and is disabled.
-const downloadLabel = computed(() =>
-	isSupported.value
-		? `下载 ${osLabel.value} 版`
-		: '仅支持 Windows 10 / 11（64 位）'
-)
+// Available: "下载最新版". Unavailable: "暂不支持您的系统" (button gray + disabled).
+const downloadLabel = computed(() => (isSupported.value ? '下载最新版' : '暂不支持您的系统'))
 
 function triggerDownload(url: string) {
 	const a = document.createElement('a')
@@ -237,9 +333,6 @@ function download() {
 		return
 	}
 	// No compatible asset resolved — send to the releases page.
-	if (os !== 'windows') {
-		note.value = 'Reclarify 目前仅提供 Windows 10 / 11（64 位）版本。'
-	}
 	window.open(releasesUrl, '_blank', 'noopener')
 }
 
@@ -259,10 +352,47 @@ async function loadRelease() {
 	}
 }
 
-onMounted(loadRelease)
+onMounted(() => {
+	loadRelease()
+	restartCarousel()
+	readThemeClass()
+	// Watch the theme class on <html> (toggled by the shared NavBar) so the
+	// curtain figures swap to their dark variants live.
+	themeObserver = new MutationObserver(readThemeClass)
+	themeObserver.observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ['class']
+	})
+	nextTick(() => {
+		if (!pinSection.value || !carouselSection.value) return
+		// Trigger as soon as the hero carousel leaves the viewport (its bottom
+		// reaches the viewport top), then pin the WHOLE section while scroll
+		// scrubs the wipe 0→1. Reverses naturally when scrolling back up.
+		stInstance = ScrollTrigger.create({
+			trigger: carouselSection.value,
+			start: 'bottom top',
+			end: `+=${PIN_DISTANCE}`,
+			pin: pinSection.value,
+			pinSpacing: true,
+			scrub: true,
+			onUpdate: (self) => {
+				reveal.value = self.progress
+			}
+		})
+	})
+})
+
+onBeforeUnmount(() => {
+	if (carouselTimer) clearInterval(carouselTimer)
+	themeObserver?.disconnect()
+	themeObserver = null
+	if (stInstance) {
+		stInstance.kill()
+		stInstance = null
+	}
+})
 
 const logo = `${import.meta.env.BASE_URL}reclarify/logo.svg`
-const editorShot = `${import.meta.env.BASE_URL}reclarify/app_editor.png`
 
 const flow = [
 	{

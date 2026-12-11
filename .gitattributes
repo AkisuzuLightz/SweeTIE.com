@@ -1,0 +1,15 @@
+# Force UTF-8 text handling and LF line endings for source files.
+# Prevents Chinese text from being re-encoded as GBK (codepage 936) by tools
+# that default to the system ANSI codepage, which produces mojibake like 鍒囨崲.
+* text=auto
+
+*.vue   text eol=lf
+*.ts    text eol=lf
+*.js    text eol=lf
+*.mjs   text eol=lf
+*.css   text eol=lf
+*.html  text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.cmd   text eol=crlf
+*.svg   text eol=lf

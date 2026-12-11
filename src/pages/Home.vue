@@ -108,7 +108,18 @@ const router = useRouter()
 // Typed out on the hero heading.
 const welcomeText = [{ type: 'type' as const, text: 'SweeTIE.com' }]
 
-const projects = [
+interface Project {
+	title: string
+	image: string
+	desc: string
+	tags: string[]
+	// A project links to either an internal route (`to`) or an external URL (`href`).
+	to?: string
+	href?: string
+	actionLabel: string
+}
+
+const projects: Project[] = [
 	{
 		title: 'Reclarify · PDF 色阶工具',
 		image: `${import.meta.env.BASE_URL}reclarify/app_editor.png`,
@@ -127,11 +138,15 @@ const projects = [
 	}
 ]
 
+function scrollTo(id: string) {
+	document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+}
+
 function goProjects() {
-	document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' })
+	scrollTo('works')
 }
 
 function scrollToAbout() {
-	document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
+	scrollTo('about')
 }
 </script>

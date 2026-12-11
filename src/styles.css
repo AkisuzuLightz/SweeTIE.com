@@ -5,6 +5,9 @@
 	--page-line: #d9d5c9;
 	--page-grid: rgba(38, 38, 31, 0.07);
 	--page-nav: rgba(242, 240, 234, 0.82);
+	/* Per-page accent color. Default = library primary; each page root may
+	   override this variable to give itself its own theme color. */
+	--page-accent: var(--px-primary-6);
 }
 
 html.dark {
@@ -69,6 +72,11 @@ h3 {
 	font-size: 15px;
 	font-weight: 700;
 	letter-spacing: 0.14em;
+	transition: color 0.2s;
+}
+
+.brand-title:hover {
+	color: var(--px-primary-6);
 }
 
 .nav-links {
@@ -87,8 +95,28 @@ h3 {
 	transition: color 0.2s;
 }
 
-.nav-ico-img {
-	object-fit: contain;
+/* Text label: 2px horizontal breathing room, independent of the icon. */
+.nav-label {
+	display: inline-block;
+	margin: 0 2px;
+}
+
+/* Active page indicator (vue-router adds .router-link-active). */
+.nav-link.router-link-active {
+	color: var(--px-primary-6);
+	font-weight: 700;
+}
+
+/* Pixelium icon: use the PNG as a mask so it takes currentColor and matches
+   the other (currentColor) nav icons across light/dark and hover states. */
+.nav-ico-pixelium {
+	background-color: currentColor;
+	mask-size: contain;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
 }
 
 .nav-ico {
@@ -195,6 +223,12 @@ h3 {
 .nav-menu-link:hover {
 	background: var(--page-grid);
 	color: var(--px-primary-6);
+}
+
+.nav-menu-link.router-link-active {
+	color: var(--px-primary-6);
+	font-weight: 700;
+	background: var(--page-grid);
 }
 
 .nav-menu-theme {
@@ -445,6 +479,7 @@ h3 {
 
 .reclarify {
 	width: 100%;
+	/* Accent theme is set per-route on <html> via router (see main.ts). */
 }
 
 .rc-hero {
@@ -561,14 +596,7 @@ html.dark .rc-logo {
 }
 
 .rc-other-versions:hover {
-	color: var(--px-primary-6);
-}
-
-.rc-download-note {
-	margin: 12px auto 0;
-	max-width: 480px;
-	font-size: 12px;
-	color: var(--page-muted);
+	color: var(--page-accent);
 }
 
 .rc-btn {
@@ -597,9 +625,9 @@ html.dark .rc-logo {
 }
 
 .rc-btn-primary {
-	background: var(--px-primary-6);
+	background: var(--page-accent);
 	color: #fff;
-	border-color: var(--px-primary-6);
+	border-color: var(--page-accent);
 }
 
 .rc-btn-primary:hover {
@@ -624,8 +652,8 @@ html.dark .rc-logo {
 }
 
 .rc-btn-outline:hover {
-	border-color: var(--px-primary-6);
-	color: var(--px-primary-6);
+	border-color: var(--page-accent);
+	color: var(--page-accent);
 }
 
 .rc-shot-section {
@@ -641,6 +669,208 @@ html.dark .rc-logo {
 	width: 100%;
 	height: auto;
 	border-radius: 6px;
+}
+
+/* Hero screenshot carousel (启动 → 编辑 → 完成). */
+.rc-carousel {
+	position: relative;
+	width: 100%;
+}
+
+.rc-carousel-img {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity 0.6s ease;
+}
+/* First image keeps layout height; the rest are overlaid absolutely. */
+.rc-carousel-img:first-child {
+	position: relative;
+}
+.rc-carousel-img.active {
+	opacity: 1;
+	z-index: 1;
+}
+
+.rc-carousel-dots {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 10px;
+	z-index: 2;
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+}
+
+.rc-carousel-dot {
+	width: 8px;
+	height: 8px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.25);
+	cursor: pointer;
+	transition:
+		background-color 0.2s,
+		transform 0.2s;
+}
+
+.rc-carousel-dot.active {
+	background: var(--page-accent);
+	transform: scale(1.25);
+}
+
+/* Prev / next arrows. */
+.rc-carousel-nav {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 3;
+	width: 36px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 1px solid var(--page-line);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.82);
+	color: var(--page-fg);
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	transition:
+		background-color 0.2s,
+		color 0.2s;
+}
+
+.rc-carousel-nav:hover {
+	background: var(--page-accent);
+	border-color: var(--page-accent);
+	color: #fff;
+}
+
+.rc-carousel-nav.prev {
+	left: 14px;
+}
+
+.rc-carousel-nav.next {
+	right: 14px;
+}
+
+html.dark .rc-carousel-nav {
+	background: rgba(30, 30, 34, 0.82);
+}
+
+/* Pixel icon (mask, currentColor) inside a carousel nav button. */
+.rc-nav-ico {
+	width: 18px;
+	height: 18px;
+	background-color: currentColor;
+	mask-size: contain;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	image-rendering: pixelated;
+}
+
+/* Scroll-driven curtain figure (fig1 under, fig2 wipes over). The figure
+   fills the Card edge-to-edge so its own background (white / black) fully
+   covers the library Card's canvas background. */
+.rc-figure-card {
+	padding: 0;
+	margin: 36px 0;
+}
+.rc-figure-card .px-card-body {
+	padding: 0;
+}
+.rc-curtain {
+	position: relative;
+	margin: 0;
+	border-radius: 6px;
+	overflow: hidden;
+	background: #fff;
+}
+
+/* Dark mode: figure goes black to match the inverted fig*-dark images. */
+html.dark .rc-curtain {
+	background: #000;
+}
+
+html.dark .rc-curtain-edge {
+	background: rgba(151, 148, 139, 0.7);
+}
+.rc-curtain-base,
+.rc-curtain-top {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+}
+.rc-curtain-top {
+	position: absolute;
+	inset: 0;
+	will-change: clip-path;
+}
+
+/* Boundary marker at the true wipe edge: gray solid vertical line +
+   a white circle + gray angle arrow. NOTE: no `opacity` here — it would make
+   the white circle (child) semi-transparent and let the image show through. */
+.rc-curtain-edge {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	transform: translateX(-1px);
+	pointer-events: none;
+	z-index: 4;
+	background: rgba(111, 109, 99, 0.7);
+}
+
+/* Curtain boundary indicator: opaque white fill + gray outline circle. */
+.rc-curtain-arrow {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border-radius: 50%;
+	background: #fff;
+	color: #6f6d63;
+	border: 2px solid #b9b5a8;
+	box-sizing: border-box;
+}
+
+/* The pixel angle arrow inside the circle (mask, currentColor). */
+.rc-curtain-arrow::after {
+	content: '';
+	width: 16px;
+	height: 16px;
+	background-color: currentColor;
+	mask-image: var(--ico);
+	-webkit-mask-image: var(--ico);
+	mask-size: contain;
+	-webkit-mask-size: contain;
+	mask-repeat: no-repeat;
+	-webkit-mask-repeat: no-repeat;
+	mask-position: center;
+	-webkit-mask-position: center;
+	image-rendering: pixelated;
+}
+
+/* Dark mode indicator: dark circle matching the dark surface, light arrow. */
+html.dark .rc-curtain-arrow {
+	background: #26262a;
+	color: #e9e7e0;
+	border-color: #6f6d63;
 }
 
 .rc-howto .rc-steps {
@@ -671,7 +901,7 @@ html.dark .rc-logo {
 	font-size: 14px;
 	font-weight: 700;
 	color: #fff;
-	background: var(--px-primary-6);
+	background: var(--page-accent);
 	border-radius: 6px;
 }
 

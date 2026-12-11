@@ -5,24 +5,24 @@
 		<nav class="nav-links">
 			<RouterLink class="nav-link" to="/">
 				<span class="nav-ico" v-html="icons.home" aria-hidden="true"></span>
-				Home
+				<span class="nav-label">Home</span>
 			</RouterLink>
 			<RouterLink class="nav-link" to="/reclarify">
 				<span class="nav-ico" v-html="icons.reclarify" aria-hidden="true"></span>
-				Reclarify
+				<span class="nav-label">Reclarify</span>
 			</RouterLink>
 			<a class="nav-link" href="https://shika-works.github.io/pixelium-design/" target="_blank">
-				<img class="nav-ico nav-ico-img" :src="pixeliumIcon" alt="" aria-hidden="true" />
-				Pixelium
+				<span class="nav-ico nav-ico-pixelium" :style="{ maskImage: `url(${pixeliumIcon})`, WebkitMaskImage: `url(${pixeliumIcon})` }" aria-hidden="true"></span>
+				<span class="nav-label">Pixelium</span>
 			</a>
 			<a class="nav-link" href="https://github.com/AkisuzuLightz" target="_blank">
 				<span class="nav-ico" v-html="icons.github" aria-hidden="true"></span>
-				GitHub
+				<span class="nav-label">GitHub</span>
 			</a>
 			<span class="nav-line" aria-hidden="true"></span>
-			<button class="theme-toggle" type="button" :aria-label="`切换到${targetThemeLabel}模式`" @click="toggleTheme">
+			<button class="theme-toggle" type="button" :aria-label="`切换到${targetThemeLabel}模式`" @click="toggle">
 				<span class="nav-ico" v-html="targetThemeLabel === 'Dark' ? icons.moon : icons.sun" aria-hidden="true"></span>
-				{{ targetThemeLabel }}
+				<span class="nav-label">{{ targetThemeLabel }}</span>
 			</button>
 		</nav>
 
@@ -48,14 +48,14 @@
 				Reclarify
 			</RouterLink>
 			<a class="nav-menu-link" href="https://shika-works.github.io/pixelium-design/" target="_blank">
-				<img class="nav-ico nav-ico-img" :src="pixeliumIcon" alt="" aria-hidden="true" />
+				<span class="nav-ico nav-ico-pixelium" :style="{ maskImage: `url(${pixeliumIcon})`, WebkitMaskImage: `url(${pixeliumIcon})` }" aria-hidden="true"></span>
 				Pixelium
 			</a>
 			<a class="nav-menu-link" href="https://github.com/AkisuzuLightz" target="_blank">
 				<span class="nav-ico" v-html="icons.github" aria-hidden="true"></span>
 				GitHub
 			</a>
-			<button class="nav-menu-link nav-menu-theme" type="button" @click="toggleTheme">
+			<button class="nav-menu-link nav-menu-theme" type="button" @click="toggle">
 				<span class="nav-ico" v-html="targetThemeLabel === 'Dark' ? icons.moon : icons.sun" aria-hidden="true"></span>
 				{{ targetThemeLabel }}
 			</button>
@@ -96,10 +96,6 @@ const isDark = computed(() => theme.value === 'dark')
 
 // Label shows the mode you will switch TO: light -> "Dark", dark -> "Light".
 const targetThemeLabel = computed<'Dark' | 'Light'>(() => (isDark.value ? 'Light' : 'Dark'))
-
-function toggleTheme() {
-	toggle()
-}
 
 // `useThemeMode` only applies a class after a change, so apply the resolved
 // preference once on mount to keep our page background and the library in sync.
