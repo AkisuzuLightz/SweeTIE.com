@@ -64,11 +64,49 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useThemeMode } from '@pixelium/web-vue'
 
 const menuOpen = ref(false)
 const pixeliumIcon = `${import.meta.env.BASE_URL}icons/pixelium.png`
+
+const THEME_KEY = 'sweetie-theme'
+
+// Initial theme: URL query (?theme=dark) > saved preference (localStorage) >
+// system preference (handled by useThemeMode).
+const requestedTheme = new URLSearchParams(window.location.search).get('theme')
+const savedTheme = (() => {
+	try {
+		const v = localStorage.getItem(THEME_KEY)
+		return v === 'dark' || v === 'light' ? v : null
+	} catch {
+		return null
+	}
+})()
+const initialTheme = (
+	requestedTheme === 'dark' || requestedTheme === 'light'
+		? requestedTheme
+		: savedTheme || undefined
+) as 'dark' | 'light' | undefined
+
+const [theme, toggle] = useThemeMode(initialTheme)
+
+// Persist the chosen theme so it survives a refresh.
+watch(
+	theme,
+	(t) => {
+		if (t === 'dark' || t === 'light') {
+			try {
+				localStorage.setItem(THEME_KEY, t)
+			} catch {
+				/* ignore */
+			}
+		}
+	},
+	{ immediate: true }
+)
+
+const isDark = computed(() => theme.value === 'dark')
 
 // Inline pixel-style SVG icons (currentColor so they follow the theme).
 const icons = {
@@ -85,14 +123,6 @@ const icons = {
 
 // Support ?theme=dark / ?theme=light for screenshots and doc deep links,
 // otherwise follow the system preference.
-const requestedTheme = new URLSearchParams(window.location.search).get('theme')
-const initialTheme = (
-	requestedTheme === 'dark' || requestedTheme === 'light' ? requestedTheme : undefined
-) as 'dark' | 'light' | undefined
-
-const [theme, toggle] = useThemeMode(initialTheme)
-
-const isDark = computed(() => theme.value === 'dark')
 
 // Label shows the mode you will switch TO: light -> "Dark", dark -> "Light".
 const targetThemeLabel = computed<'Dark' | 'Light'>(() => (isDark.value ? 'Light' : 'Dark'))
