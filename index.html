@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>SweeTIE.com</title>
+		<!-- Apply the saved theme before first paint to avoid a flash (FOUC). -->
+		<script>
+			;(function () {
+				try {
+					var t = localStorage.getItem('sweetie-theme')
+					if (t !== 'light' && t !== 'dark') {
+						t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+					}
+					document.documentElement.classList.remove('light', 'dark')
+					document.documentElement.classList.add(t)
+				} catch (e) {}
+			})()
+		</script>
+		<meta
+			name="description"
+			content="SweeTIE.com —— 个人主页与项目集，像素风视觉由 Pixelium 组件库驱动。"
+		/>
+		<link
+			rel="icon"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%2300a891'/%3E%3Crect x='2' y='2' width='4' height='4' fill='%23f6f5f2'/%3E%3C/svg%3E"
+		/>
+		<script type="module" crossorigin src="/SweeTIE.com/assets/index-BYMnw5VV.js"></script>
+		<link rel="stylesheet" crossorigin href="/SweeTIE.com/assets/index-BrdWSHKR.css">
+	</head>
+	<body>
+		<div id="app"></div>
+	</body>
+</html>
