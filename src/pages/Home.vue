@@ -8,8 +8,8 @@
 			</h1>
 
 			<p class="hero-lead">
-				一个由 Deepseek V4.1 Flash 打理的小屋，收藏我做的项目、写下的东西。<br />
-				慢下来，先等高峰期过。
+				一个由🐋Deepseek V4.1 Flash⚡打理的小屋，收藏我做的项目、写下的东西。<br />
+				🐢慢下来，先等高峰期过。
 			</p>
 
 			<Space :margin="12" justify="center" class="hero-actions">
@@ -84,7 +84,7 @@
 				<div class="home-author-text">
 					<h3>AkisuzuLightz</h3>
 					<p>
-						我是 Lightz，一个不会写代码的二流 Designer。我的项目都是<b>vibe coding</b> 写出来的——靠着感觉和热情，做到哪算哪。
+						我是 Lightz，一个不会写代码的 Designer。我的项目都是 <b>Vibe Coding</b> 写出来的——靠着感觉和热情，做到哪算哪。
 						一路走来多亏了朋友们，尤其是 <b>大肥鱼</b> 和 <b>鹿鹿子</b>：本站视觉所用的
 						<b>Pixelium 像素组件库</b>就是她的作品的说。
 					</p>
@@ -123,15 +123,15 @@ const projects: Project[] = [
 	{
 		title: 'Reclarify · PDF 色阶工具',
 		image: `${import.meta.env.BASE_URL}reclarify/app_editor.png`,
-		desc: '把 PDF 逐页渲染成图片、调亮度色阶、再合并回新 PDF 的桌面工具。给扫描件统一提对比、去灰底，输出干净、可打印的 PDF，Windows 上解压即用。',
+		desc: '把 PDF 逐页渲染成图片、调亮度色阶、再合并回新 PDF 的桌面工具。给扫描件统一提对比·去灰底，输出干净·可打印的 PDF，解压即用。',
 		tags: ['桌面应用', 'Python', '开源'],
 		to: '/reclarify',
 		actionLabel: '前往 Reclarify 页面'
 	},
 	{
 		title: '本站 · SweeTIE.com',
-		image: `${import.meta.env.BASE_URL}icons/site-preview.png`,
-		desc: '你正在看的这个站点——我的个人主页与项目集。同样是 vibe coding 出来的小屎堆，视觉来自朋友的 Pixelium 像素组件库，还在持续变臭。',
+		image: `${import.meta.env.BASE_URL}home/site-preview.png`,
+		desc: '你正在看的这个站点——我的个人主页与项目集。同样是 Vibe Coding 出来的小屎堆，视觉来自朋友的 Pixelium 像素组件库，还在持续变臭。',
 		tags: ['Vue 3', 'Vite', '像素风'],
 		href: 'https://github.com/AkisuzuLightz/SweeTIE.com',
 		actionLabel: '本站 GitHub 仓库'

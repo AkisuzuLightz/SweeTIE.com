@@ -62,14 +62,15 @@
 			<div class="section-head">
 				<h2>三步，收进一个窗口</h2>
 				<p>
-					过去给 PDF 逐页调色阶，要先拆成图片、用 Photoshop 等大型软件逐页调整，再合并回 PDF——步骤多到抓狂。Reclarify 把这一整套收进一个应用。
+					过去给 PDF 调色阶，要先拆成图片、再逐页调整，最后合并回 PDF——步骤多到抓狂。<br />
+					而 Reclarify 把这一整套收进一个应用。
 				</p>
 			</div>
 
 			<!-- GSAP ScrollTrigger pins the WHOLE section while scroll drives fig1→fig2. -->
-			<div ref="pinWrap" class="rc-curtain-pin">
+			<div class="rc-curtain-pin">
 				<Card shape="round" class="rc-figure-card">
-					<figure ref="curtainEl" class="rc-curtain">
+					<figure class="rc-curtain">
 						<img class="rc-curtain-base" :src="fig1Src" alt="没有 Reclarify：拆分 → 用 Photoshop 逐页调整 → 合并" @load="onFigLoad" />
 						<img
 							class="rc-curtain-top"
@@ -190,7 +191,6 @@ function readThemeClass() {
 
 // Pixel icons from the component library's icon set (@hackernoon/pixel-icon-library),
 // used as CSS masks so they inherit currentColor and match the pixel style.
-const arrowRight = `${import.meta.env.BASE_URL}icons/arrow-right.svg`
 const angleLeft = `${import.meta.env.BASE_URL}icons/angle-left.svg`
 const angleRight = `${import.meta.env.BASE_URL}icons/angle-right.svg`
 
@@ -230,11 +230,8 @@ function restartCarousel() {
 }
 
 // ---- curtain figure: pinned scroll-jack via GSAP ScrollTrigger (approach B) ----
-// ScrollTrigger pins the figure when it reaches the viewport center and scrubs
-// `reveal` 0→1 as the user keeps scrolling — so the page is locked/pinned on it,
-// the wipe advances only as you push, and it reverses when you scroll back.
-const curtainEl = ref<HTMLElement | null>(null)
-const pinWrap = ref<HTMLElement | null>(null)
+// GSAP ScrollTrigger pins the WHOLE 「三步」section once the hero carousel leaves
+// the viewport, scrubbing `reveal` 0→1 as the user scrolls. Reverses on scroll up.
 const pinSection = ref<HTMLElement | null>(null)
 const carouselSection = ref<HTMLElement | null>(null)
 const reveal = ref(0)
@@ -255,7 +252,6 @@ const assets = ref<ReleaseAsset[]>([])
 
 // ---- current system detection ----
 type OsKey = 'windows' | 'macos' | 'linux' | 'unknown'
-type ArchKey = 'x64' | 'arm64' | 'x86' | 'unknown'
 
 function detectOs(): OsKey {
 	const nav = navigator as Navigator & { userAgentData?: { platform?: string } }
@@ -271,28 +267,7 @@ function detectOs(): OsKey {
 	return 'unknown'
 }
 
-function detectArch(): ArchKey {
-	const ua = navigator.userAgent.toLowerCase()
-	if (/arm64|aarch64/.test(ua)) return 'arm64'
-	if (/win64|x64|x86_64|wow64|amd64/.test(ua)) return 'x64'
-	if (/i386|i686|x86/.test(ua)) return 'x86'
-	return 'unknown'
-}
-
 const os = detectOs()
-const arch = detectArch()
-
-const osLabel = computed(() => {
-	const map: Record<OsKey, string> = {
-		windows: 'Windows',
-		macos: 'macOS',
-		linux: 'Linux',
-		unknown: '你的系统'
-	}
-	const archMap: Record<ArchKey, string> = { x64: 'x64', arm64: 'arm64', x86: 'x86', unknown: '' }
-	const a = archMap[arch]
-	return map[os] + (a ? ` ${a}` : '')
-})
 
 // Reclarify is Windows x64 only. Pick the asset whose filename matches the
 // current system; otherwise fall back to any Windows build.

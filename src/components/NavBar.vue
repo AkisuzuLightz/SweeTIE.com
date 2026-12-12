@@ -64,49 +64,39 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
-import { useThemeMode } from '@pixelium/web-vue'
+import { computed, ref } from 'vue'
 
 const menuOpen = ref(false)
 const pixeliumIcon = `${import.meta.env.BASE_URL}icons/pixelium.png`
 
 const THEME_KEY = 'sweetie-theme'
 
-// Initial theme: URL query (?theme=dark) > saved preference (localStorage) >
-// system preference (handled by useThemeMode).
-const requestedTheme = new URLSearchParams(window.location.search).get('theme')
-const savedTheme = (() => {
-	try {
-		const v = localStorage.getItem(THEME_KEY)
-		return v === 'dark' || v === 'light' ? v : null
-	} catch {
-		return null
-	}
-})()
-const initialTheme = (
-	requestedTheme === 'dark' || requestedTheme === 'light'
-		? requestedTheme
-		: savedTheme || undefined
-) as 'dark' | 'light' | undefined
-
-const [theme, toggle] = useThemeMode(initialTheme)
-
-// Persist the chosen theme so it survives a refresh.
-watch(
-	theme,
-	(t) => {
-		if (t === 'dark' || t === 'light') {
-			try {
-				localStorage.setItem(THEME_KEY, t)
-			} catch {
-				/* ignore */
-			}
-		}
-	},
-	{ immediate: true }
+// The anti-FOUC inline script in index.html already applied the correct class
+// to <html> before first paint. Read it here as the initial state.
+const theme = ref<'light' | 'dark'>(
+	document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 )
 
+function applyTheme(t: 'light' | 'dark') {
+	const html = document.documentElement
+	html.classList.remove('light', 'dark')
+	html.classList.add(t)
+	try {
+		localStorage.setItem(THEME_KEY, t)
+	} catch {
+		/* ignore */
+	}
+}
+
+function toggle() {
+	theme.value = theme.value === 'dark' ? 'light' : 'dark'
+	applyTheme(theme.value)
+}
+
 const isDark = computed(() => theme.value === 'dark')
+
+// Label shows the mode you will switch TO: light -> "Dark", dark -> "Light".
+const targetThemeLabel = computed<'Dark' | 'Light'>(() => (isDark.value ? 'Light' : 'Dark'))
 
 // Inline pixel-style SVG icons (currentColor so they follow the theme).
 const icons = {
@@ -120,16 +110,4 @@ const icons = {
 	// Sun — shown when the target (next) mode is Light.
 	sun: '<svg viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="1.6" fill="currentColor"/><g stroke="currentColor" stroke-width="0.6"><path d="M4 0.4v1M4 6.6v1M0.4 4h1M6.6 4h1M1.4 1.4l0.7 0.7M5.9 5.9l0.7 0.7M6.6 1.4l-0.7 0.7M2.1 5.9l-0.7 0.7"/></g></svg>'
 }
-
-// Support ?theme=dark / ?theme=light for screenshots and doc deep links,
-// otherwise follow the system preference.
-
-// Label shows the mode you will switch TO: light -> "Dark", dark -> "Light".
-const targetThemeLabel = computed<'Dark' | 'Light'>(() => (isDark.value ? 'Light' : 'Dark'))
-
-// `useThemeMode` only applies a class after a change, so apply the resolved
-// preference once on mount to keep our page background and the library in sync.
-onMounted(() => {
-	document.documentElement.classList.add(theme.value === 'dark' ? 'dark' : 'light')
-})
 </script>

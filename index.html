@@ -4,6 +4,19 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>SweeTIE.com</title>
+		<!-- Apply the saved theme before first paint to avoid a flash (FOUC). -->
+		<script>
+			;(function () {
+				try {
+					var t = localStorage.getItem('sweetie-theme')
+					if (t !== 'light' && t !== 'dark') {
+						t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+					}
+					document.documentElement.classList.remove('light', 'dark')
+					document.documentElement.classList.add(t)
+				} catch (e) {}
+			})()
+		</script>
 		<meta
 			name="description"
 			content="SweeTIE.com —— 个人主页与项目集，像素风视觉由 Pixelium 组件库驱动。"
