@@ -1,6 +1,6 @@
 # SweeTIE.com
 
-个人主页与项目集站点，含首页与 Reclarify 项目页。像素风视觉来自
+个人主页与项目集站点，含首页、Reclarify 与 Color Delta 项目页。像素风视觉来自
 [Pixelium Design](https://shika-works.github.io/pixelium-design/) 组件库。
 
 ## 技术栈
@@ -35,11 +35,13 @@ Windows 上也可直接双击 `start-dev.cmd` / `start-preview.cmd`。
 │   ├── components/NavBar.vue
 │   ├── pages/
 │   │   ├── Home.vue        # 首页（欢迎 / 项目 / 关于）
-│   │   └── Reclarify.vue   # Reclarify 项目页
+│   │   ├── Reclarify.vue   # Reclarify 项目页
+│   │   └── ColorDelta.vue  # Color Delta 项目页
 │   └── styles.css
 ├── public/
-│   ├── icons/              # pixelium.png、site-preview.png
-│   └── reclarify/          # 项目页用图
+│   ├── icons/              # 像素图标（含 Color Delta 步骤图标 pipette/calculator/paint-bucket）
+│   ├── reclarify/          # Reclarify 项目页用图
+│   └── color-delta/        # Color Delta 项目页用图（hero.png、logo.svg、illustrator.svg）
 ├── script/build-single.mjs
 ├── start-dev.cmd
 └── start-preview.cmd

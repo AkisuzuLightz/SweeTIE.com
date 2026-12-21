@@ -32,7 +32,16 @@
 				<Card v-for="p in projects" :key="p.title" shape="round" class="feature">
 					<div class="home-work">
 						<div class="home-work-shot">
-							<img :src="p.image" :alt="p.title" />
+							<div
+								v-if="p.logo"
+								class="home-work-shot-art"
+								:style="{ backgroundImage: `url(${p.image})` }"
+								role="img"
+								:aria-label="p.title"
+							>
+								<img class="home-work-shot-logo" :src="p.logo" alt="" aria-hidden="true" />
+							</div>
+							<img v-else :src="p.image" :alt="p.title" />
 						</div>
 						<div class="home-work-body">
 							<h3>{{ p.title }}</h3>
@@ -49,19 +58,7 @@
 								>
 							</div>
 							<div class="home-work-actions">
-								<RouterLink
-									v-if="p.to"
-									class="home-link-btn home-link-btn-primary"
-									:to="p.to"
-									>{{ p.actionLabel }} →</RouterLink
-								>
-								<a
-									v-else-if="p.href"
-									class="home-link-btn home-link-btn-primary"
-									:href="p.href"
-									target="_blank"
-									>{{ p.actionLabel }} ↗</a
-								>
+								<Button @click="openProject(p)">{{ p.actionLabel }}{{ p.to ? ' →' : ' ↗' }}</Button>
 							</div>
 						</div>
 					</div>
@@ -111,6 +108,7 @@ const welcomeText = [{ type: 'type' as const, text: 'SweeTIE.com' }]
 interface Project {
 	title: string
 	image: string
+	logo?: string
 	desc: string
 	tags: string[]
 	// A project links to either an internal route (`to`) or an external URL (`href`).
@@ -129,6 +127,15 @@ const projects: Project[] = [
 		actionLabel: '前往 Reclarify 页面'
 	},
 	{
+		title: 'Color Delta · Illustrator 色差面板',
+		image: `${import.meta.env.BASE_URL}color-delta/hero.png`,
+		logo: `${import.meta.env.BASE_URL}color-delta/logo.svg`,
+		desc: '在 Adobe Illustrator 里取两个对象的色差 Δ，再把它原样叠加到其他对象上——保留各自的明暗关系，只让整体朝同一个色彩倾向挪一格。',
+		tags: ['Illustrator', 'ExtendScript', '调色面板'],
+		to: '/color-delta',
+		actionLabel: '前往 Color Delta 页面'
+	},
+	{
 		title: '本站 · SweeTIE.com',
 		image: `${import.meta.env.BASE_URL}home/site-preview.png`,
 		desc: '你正在看的这个站点——我的个人主页与项目集。同样是 Vibe Coding 出来的小屎堆，视觉来自朋友的 Pixelium 像素组件库，还在持续变臭。',
@@ -137,6 +144,17 @@ const projects: Project[] = [
 		actionLabel: '本站 GitHub 仓库'
 	}
 ]
+
+// The library Button renders a real <button> (it has no `to`/`href` prop), so
+// the project cards navigate via click handlers: internal route → router.push,
+// external URL → a new tab.
+function openProject(p: Project) {
+	if (p.to) {
+		router.push(p.to)
+	} else if (p.href) {
+		window.open(p.href, '_blank', 'noopener')
+	}
+}
 
 function scrollTo(id: string) {
 	document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })

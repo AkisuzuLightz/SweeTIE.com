@@ -3,6 +3,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
 import Home from './pages/Home.vue'
 import Reclarify from './pages/Reclarify.vue'
+import ColorDelta from './pages/ColorDelta.vue'
 
 // Pixel font shipped with the component library.
 import '../../pixelium-design-0.2.3-alpha/packages/web-vue/lib/share/style/font.css'
@@ -25,11 +26,19 @@ const router = createRouter({
 			component: Reclarify,
 			meta: { title: 'Reclarify · SweeTIE.com', accent: '#3b7ddd' }
 		},
+		{
+			path: '/color-delta',
+			name: 'color-delta',
+			component: ColorDelta,
+			meta: { title: 'Color Delta · SweeTIE.com', accent: '#c92a63' }
+		},
 		// Unknown paths fall back to the homepage.
 		{ path: '/:pathMatch(.*)*', redirect: '/' }
 	],
+	// Scroll-to-top is handled by App.vue's page <Transition> (onBeforeLeave),
+	// so the outgoing page scrolls while it pops out.
 	scrollBehavior() {
-		return { top: 0 }
+		return false
 	}
 })
 

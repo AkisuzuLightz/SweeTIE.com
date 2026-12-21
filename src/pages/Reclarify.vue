@@ -147,6 +147,23 @@
 			</div>
 		</section>
 
+		<Divider class="section-rule" variant="solid" :size="2" />
+
+		<section class="section rc-faq">
+			<div class="section-head">
+				<h2>常见问题</h2>
+				<p>关于使用与输出效果的常见问题。</p>
+			</div>
+
+			<div class="rc-faq-list">
+				<Collapse class="rc-faq-collapse" variant="line" expand-icon-placement="right">
+					<CollapseItem v-for="(q, i) in faqs" :key="q.q" :index="i" :title="q.q">
+						<p class="rc-faq-answer">{{ q.a }}</p>
+					</CollapseItem>
+				</Collapse>
+			</div>
+		</section>
+
 		<section class="section cta">
 			<Card shape="round">
 				<div class="cta-body">
@@ -167,7 +184,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { Card, Divider, Tag } from '@pixelium/web-vue'
+import { Card, Collapse, CollapseItem, Divider, Tag } from '@pixelium/web-vue'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import DownloadActions from '../components/DownloadActions.vue'
@@ -451,6 +468,30 @@ const steps = [
 	{
 		title: '保存结果',
 		desc: '渲染完成后，把中间的图标拖到目标文件夹，或点「保存到…」选择位置。'
+	}
+]
+
+// 常见问题 —— 摘自 Reclarify 仓库的 README「常见问题」。
+const faqs = [
+	{
+		q: '文字无法搜索、复制？',
+		a: '这是设计使然。每页被渲染成图片，换取跨设备一致的显示效果。'
+	},
+	{
+		q: '文件比原来大？',
+		a: '图片比矢量文字占空间，纯文字的 PDF 转图后体积会明显增加。'
+	},
+	{
+		q: '放大后文字发虚？',
+		a: '预览按 150 dpi 渲染，放大到 400% 会看到插值痕迹，不影响输出质量。'
+	},
+	{
+		q: '渲染完关掉程序，文件不见了？',
+		a: '临时文件在退出时自动清理。请在关闭前把文件拖出，或点「保存到…」。'
+	},
+	{
+		q: '预览里看不到的噪点，导出后出现了？',
+		a: '预览以较低分辨率渲染，扫描件里的纸纹、灰尘和压缩噪点在缩小时被平均抹掉了；导出使用 300 dpi，这些细节会被完整保留，一旦色阶较为激进（特别是白场较低时），原本很淡的底噪就会被推到深色、显现为细小的黑点。处理办法：把白场调高一些（例如 235–240 而不是 225），通常就能去掉底噪；或者把黑场调低，让色阶的作用不那么激进。'
 	}
 ]
 </script>
