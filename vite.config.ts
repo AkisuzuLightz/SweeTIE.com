@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 import Vue from '@vitejs/plugin-vue'
 import VueJsx from '@vitejs/plugin-vue-jsx'
 import DefineRender from '@vue-macros/define-render/vite'
+import Markdown from 'unplugin-vue-markdown/vite'
 import viteSvgLoader from './plugin/svg-loader'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
@@ -16,7 +17,10 @@ export default defineConfig({
 	// Project pages are served from https://<user>.github.io/SweeTIE.com/
 	base: '/SweeTIE.com/',
 	plugins: [
-		Vue(),
+		// .md files are compiled to Vue components; each gets a default
+		// <div class="markdown-body"> wrapper (styled in src/style-md.css).
+		Vue({ include: [/\.vue$/, /\.md$/] }),
+		Markdown(),
 		VueJsx(),
 		DefineRender(),
 		viteSvgLoader({ iconsFile: path.join(libraryRoot, 'icons/icons.txt') })

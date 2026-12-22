@@ -66,10 +66,52 @@
 			</div>
 		</section>
 
-		<!-- Divider between 项目 and 关于 (sibling of sections) -->
+		<!-- Divider between 项目 and Blog (sibling of sections) -->
 		<Divider class="section-rule" variant="solid" :size="2" />
 
-		<!-- Part 3: 关于 -->
+		<!-- Part 3: Blog -->
+		<section id="blog" class="section">
+			<div class="section-head">
+				<h2>Blog</h2>
+				<p>写下的东西。</p>
+			</div>
+
+			<div class="home-blog-layout">
+				<div class="home-blog-copy">
+					<span class="home-blog-art" aria-hidden="true">
+						<Icon :size="30"><component :is="IconBookOpen" /></Icon>
+					</span>
+					<div class="home-blog-text">
+						<p class="home-blog-lead">
+							除了做东西，也偶尔写点东西——设计、代码，还有折腾小工具时留下的记录。<br />
+							目前共 {{ blogPosts.length }} 篇，想到什么写什么，随缘更新。
+						</p>
+						<Button size="large" @click="goBlog">去 Blog 看看 →</Button>
+					</div>
+				</div>
+
+				<Card shape="round" class="home-blog-list">
+					<RouterLink
+						v-for="(post, i) in blogPosts.slice(0, 3)"
+						:key="post.slug"
+						:to="`/Blog/${post.slug}`"
+						class="home-blog-item"
+					>
+						<span class="home-blog-item-no" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+						<span class="home-blog-item-body">
+							<span class="home-blog-item-title">{{ post.title }}</span>
+							<span class="home-blog-item-date">{{ post.date }}</span>
+						</span>
+						<span class="home-blog-item-arrow" aria-hidden="true">→</span>
+					</RouterLink>
+				</Card>
+			</div>
+		</section>
+
+		<!-- Divider between Blog and 关于 (sibling of sections) -->
+		<Divider class="section-rule" variant="solid" :size="2" />
+
+		<!-- Part 4: 关于 -->
 		<section id="about" class="section">
 			<div class="section-head">
 				<h2>关于</h2>
@@ -98,7 +140,9 @@
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { Button, Card, Divider, Space, Tag, Typewriter } from '@pixelium/web-vue'
+import { Button, Card, Divider, Icon, Space, Tag, Typewriter } from '@pixelium/web-vue'
+import IconBookOpen from 'pixelarticons/svg/book-open.svg'
+import { blogPosts } from '../blog/posts'
 
 const router = useRouter()
 
@@ -123,7 +167,7 @@ const projects: Project[] = [
 		image: `${import.meta.env.BASE_URL}reclarify/app_editor.png`,
 		desc: '把 PDF 逐页渲染成图片、调亮度色阶、再合并回新 PDF 的桌面工具。给扫描件统一提对比·去灰底，输出干净·可打印的 PDF，解压即用。',
 		tags: ['桌面应用', 'Python', '开源'],
-		to: '/reclarify',
+		to: '/Reclarify',
 		actionLabel: '前往 Reclarify 页面'
 	},
 	{
@@ -132,7 +176,7 @@ const projects: Project[] = [
 		logo: `${import.meta.env.BASE_URL}color-delta/logo.svg`,
 		desc: '在 Adobe Illustrator 里取两个对象的色差 Δ，再把它原样叠加到其他对象上——保留各自的明暗关系，只让整体朝同一个色彩倾向挪一格。',
 		tags: ['Illustrator', 'ExtendScript', '调色面板'],
-		to: '/color-delta',
+		to: '/Color-Delta',
 		actionLabel: '前往 Color Delta 页面'
 	},
 	{
@@ -162,6 +206,10 @@ function scrollTo(id: string) {
 
 function goProjects() {
 	scrollTo('works')
+}
+
+function goBlog() {
+	router.push('/Blog')
 }
 
 function scrollToAbout() {

@@ -8,6 +8,8 @@
 	/* Per-page accent color. Default = library primary; each page root may
 	   override this variable to give itself its own theme color. */
 	--page-accent: var(--px-primary-6);
+	/* Site-wide content column width (版心). Every page uses this same width. */
+	--page-content-width: 1080px;
 }
 
 html.dark {
@@ -336,7 +338,7 @@ html.dark .px-button:not(.px-button__outline):not(.px-button__plain):not(.px-but
 
 .section {
 	width: 100%;
-	max-width: 1080px;
+	max-width: var(--page-content-width);
 	/* Uniform vertical rhythm: every section has 72px top & bottom margin.
 	   Adjacent siblings' margins collapse to a single 72px gap. */
 	margin: 72px auto;
@@ -522,7 +524,8 @@ html.dark .px-button:not(.px-button__outline):not(.px-button__plain):not(.px-but
 	/* No bottom padding — spacing to the next section comes from its margin. */
 	padding: clamp(56px, 9vw, 104px) 24px 0;
 	text-align: center;
-	overflow: hidden;
+	/* Visible (not hidden) so ::after can extend above the hero to the navbar top. */
+	overflow: visible;
 }
 
 .rc-tags {
@@ -544,11 +547,16 @@ html.dark .px-button:not(.px-button__outline):not(.px-button__plain):not(.px-but
 	mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 100%);
 }
 
-/* White → transparent gradient covering the whole Hero section (below navbar). */
+/* White → transparent gradient covering the Hero section. It extends 45px
+   above the hero (the navbar's height) so its top edge lines up with the top
+   of the navbar — the translucent nav lets the gradient show through. */
 .rc-hero::after {
 	content: '';
 	position: absolute;
-	inset: 0;
+	top: -45px;
+	left: 0;
+	right: 0;
+	bottom: 0;
 	z-index: -1;
 	background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0.6) 55%, rgba(255, 255, 255, 0) 100%);
 	pointer-events: none;
@@ -578,9 +586,202 @@ html.dark .px-button:not(.px-button__outline):not(.px-button__plain):not(.px-but
 	image-rendering: pixelated;
 }
 
-/* Dark mode: disable the white gradient and render the logo in white. */
+/* Dark mode: the white gradient is off; a warm-white spotlight beam shines
+   from the top centre instead. It has four layers from outside in —
+   halo (::before) → mid-outer → mid → hot core (::after) — each narrower,
+   brighter and sharper; blur grows outward (44 → 32 → 24 → 18px).
+   The whole beam sways like a lamp on load and then settles straight. */
 html.dark .rc-hero::after {
 	background: none;
+}
+
+.rc-hero-beam {
+	display: none;
+}
+
+html.dark .rc-hero-beam {
+	display: block;
+	position: absolute;
+	top: -45px;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: -1;
+	pointer-events: none;
+	transform-origin: 50% 0;
+	animation: rc-hero-beam 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+html.dark .rc-hero-beam::before,
+html.dark .rc-hero-beam::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+/* Wide soft halo. */
+html.dark .rc-hero-beam::before {
+	background:
+		radial-gradient(ellipse 52% 32% at 50% 0%, rgba(255, 245, 206, 0.92), rgba(255, 245, 206, 0) 72%),
+		linear-gradient(
+			180deg,
+			rgba(255, 238, 185, 0.7) 0%,
+			rgba(255, 235, 175, 0.4) 28%,
+			rgba(255, 232, 164, 0.18) 55%,
+			rgba(255, 232, 164, 0) 88%
+		);
+	/* Feathered cone (soft edges): conic-gradient mask centred on the top edge.
+	   Gradient alpha stops (not a flat #000 plateau) so brightness falls off
+	   smoothly from the centre axis instead of banding. */
+	-webkit-mask-image: conic-gradient(
+		from 0deg at 50% 0%,
+		transparent 146.4deg,
+		rgba(0, 0, 0, 0.525) 154.8deg,
+		rgba(0, 0, 0, 0.646) 163.2deg,
+		rgba(0, 0, 0, 0.687) 169.9deg,
+		rgba(0, 0, 0, 0.697) 176.6deg,
+		rgba(0, 0, 0, 0.7) 180deg,
+		rgba(0, 0, 0, 0.697) 183.4deg,
+		rgba(0, 0, 0, 0.687) 190.1deg,
+		rgba(0, 0, 0, 0.646) 196.8deg,
+		rgba(0, 0, 0, 0.525) 205.2deg,
+		transparent 213.6deg
+	);
+	mask-image: conic-gradient(from 0deg at 50% 0%, transparent 146.4deg, rgba(0, 0, 0, 0.525) 154.8deg, rgba(0, 0, 0, 0.646) 163.2deg, rgba(0, 0, 0, 0.687) 169.9deg, rgba(0, 0, 0, 0.697) 176.6deg, rgba(0, 0, 0, 0.7) 180deg, rgba(0, 0, 0, 0.697) 183.4deg, rgba(0, 0, 0, 0.687) 190.1deg, rgba(0, 0, 0, 0.646) 196.8deg, rgba(0, 0, 0, 0.525) 205.2deg, transparent 213.6deg);
+	filter: blur(44px);
+}
+
+/* Mid-outer — a layer between the halo (::before) and the mid core. */
+html.dark .rc-hero-beam-mid-outer {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(ellipse 34% 16% at 50% 0%, rgba(255, 249, 227, 0.9), rgba(255, 249, 227, 0) 100%),
+		linear-gradient(
+			180deg,
+			rgba(255, 245, 209, 0.68) 0%,
+			rgba(255, 241, 192, 0.4) 24%,
+			rgba(255, 239, 192, 0.18) 50%,
+			rgba(255, 239, 192, 0) 84%
+		);
+	-webkit-mask-image: conic-gradient(
+		from 0deg at 50% 0%,
+		transparent 151.4deg,
+		rgba(0, 0, 0, 0.479) 159.8deg,
+		rgba(0, 0, 0, 0.599) 167.4deg,
+		rgba(0, 0, 0, 0.66) 173.3deg,
+		rgba(0, 0, 0, 0.69) 177.5deg,
+		rgba(0, 0, 0, 0.7) 180deg,
+		rgba(0, 0, 0, 0.69) 182.5deg,
+		rgba(0, 0, 0, 0.66) 186.7deg,
+		rgba(0, 0, 0, 0.599) 192.6deg,
+		rgba(0, 0, 0, 0.479) 200.2deg,
+		transparent 208.6deg
+	);
+	mask-image: conic-gradient(from 0deg at 50% 0%, transparent 151.4deg, rgba(0, 0, 0, 0.479) 159.8deg, rgba(0, 0, 0, 0.599) 167.4deg, rgba(0, 0, 0, 0.66) 173.3deg, rgba(0, 0, 0, 0.69) 177.5deg, rgba(0, 0, 0, 0.7) 180deg, rgba(0, 0, 0, 0.69) 182.5deg, rgba(0, 0, 0, 0.66) 186.7deg, rgba(0, 0, 0, 0.599) 192.6deg, rgba(0, 0, 0, 0.479) 200.2deg, transparent 208.6deg);
+	filter: blur(32px);
+}
+
+/* Mid core — a layer between the halo and the hot core so the brightness
+   transition is smoother (no banding). */
+html.dark .rc-hero-beam-mid {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(ellipse 26% 12% at 50% 0%, rgba(255, 251, 230, 0.8), rgba(255, 251, 230, 0) 100%),
+		linear-gradient(
+			180deg,
+			rgba(255, 247, 217, 0.64) 0%,
+			rgba(255, 244, 197, 0.36) 22%,
+			rgba(255, 239, 192, 0.15) 48%,
+			rgba(255, 239, 192, 0) 78%
+		);
+	-webkit-mask-image: conic-gradient(
+		from 0deg at 50% 0%,
+		transparent 156.5deg,
+		rgba(0, 0, 0, 0.305) 164.9deg,
+		rgba(0, 0, 0, 0.443) 171.6deg,
+		rgba(0, 0, 0, 0.545) 176.6deg,
+		rgba(0, 0, 0, 0.7) 180deg,
+		rgba(0, 0, 0, 0.545) 183.4deg,
+		rgba(0, 0, 0, 0.443) 188.4deg,
+		rgba(0, 0, 0, 0.305) 195.1deg,
+		transparent 203.5deg
+	);
+	mask-image: conic-gradient(from 0deg at 50% 0%, transparent 156.5deg, rgba(0, 0, 0, 0.305) 164.9deg, rgba(0, 0, 0, 0.443) 171.6deg, rgba(0, 0, 0, 0.545) 176.6deg, rgba(0, 0, 0, 0.7) 180deg, rgba(0, 0, 0, 0.545) 183.4deg, rgba(0, 0, 0, 0.443) 188.4deg, rgba(0, 0, 0, 0.305) 195.1deg, transparent 203.5deg);
+	filter: blur(24px);
+}
+
+/* Hot core — bright source glow + a bright spine down the middle. */
+html.dark .rc-hero-beam::after {
+	background:
+		radial-gradient(ellipse 15% 5% at 50% 0%, rgba(255, 252, 239, 1), rgba(255, 249, 223, 0.65) 45%, rgba(255, 249, 223, 0) 100%),
+		linear-gradient(
+			180deg,
+			rgba(255, 249, 224, 0.7) 0%,
+			rgba(255, 245, 211, 0.44) 20%,
+			rgba(255, 239, 195, 0.19) 45%,
+			rgba(255, 239, 195, 0) 74%
+		);
+	-webkit-mask-image: conic-gradient(
+		from 0deg at 50% 0%,
+		transparent 155.4deg,
+		rgba(0, 0, 0, 0.479) 163.2deg,
+		rgba(0, 0, 0, 0.582) 169.9deg,
+		rgba(0, 0, 0, 0.646) 174.4deg,
+		rgba(0, 0, 0, 0.687) 177.8deg,
+		rgba(0, 0, 0, 0.7) 180deg,
+		rgba(0, 0, 0, 0.687) 182.2deg,
+		rgba(0, 0, 0, 0.646) 185.6deg,
+		rgba(0, 0, 0, 0.582) 190.1deg,
+		rgba(0, 0, 0, 0.479) 196.8deg,
+		transparent 204.6deg
+	);
+	mask-image: conic-gradient(from 0deg at 50% 0%, transparent 155.4deg, rgba(0, 0, 0, 0.479) 163.2deg, rgba(0, 0, 0, 0.582) 169.9deg, rgba(0, 0, 0, 0.646) 174.4deg, rgba(0, 0, 0, 0.687) 177.8deg, rgba(0, 0, 0, 0.7) 180deg, rgba(0, 0, 0, 0.687) 182.2deg, rgba(0, 0, 0, 0.646) 185.6deg, rgba(0, 0, 0, 0.582) 190.1deg, rgba(0, 0, 0, 0.479) 196.8deg, transparent 204.6deg);
+	filter: blur(18px);
+}
+
+@keyframes rc-hero-beam {
+	0% {
+		transform: rotate(-18deg);
+		opacity: 0;
+	}
+	10% {
+		opacity: 1;
+	}
+	22% {
+		transform: rotate(11.5deg);
+	}
+	36% {
+		transform: rotate(-7.2deg);
+	}
+	50% {
+		transform: rotate(4.4deg);
+	}
+	63% {
+		transform: rotate(-2.6deg);
+	}
+	75% {
+		transform: rotate(1.5deg);
+	}
+	86% {
+		transform: rotate(-0.8deg);
+	}
+	94% {
+		transform: rotate(0.3deg);
+	}
+	100% {
+		transform: rotate(0deg);
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.dark .rc-hero-beam {
+		animation: none;
+		transform: none;
+		opacity: 1;
+	}
 }
 
 html.dark .rc-logo {
@@ -1124,6 +1325,116 @@ html.dark .rc-step-arrow-img {
 
 .home-author-links a:hover {
 	text-decoration: underline;
+}
+
+/* ---------- Home: blog ---------- */
+
+/* Split layout: copy on the left, a library Card listing the latest posts on
+   the right. The Card supplies the pixel-corner border (same as the project
+   cards) — no hand-drawn border decoration. */
+.home-blog-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+	gap: clamp(24px, 4vw, 56px);
+	align-items: center;
+}
+
+/* The section title block (Blog / 写下的东西。) stays centered via .section-head
+   like every other section; in the left column the icon sits on top and the
+   copy (text + button) below it. */
+.home-blog-copy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 14px;
+	min-width: 0;
+}
+
+.home-blog-art {
+	display: inline-flex;
+	color: var(--px-primary-6);
+}
+
+.home-blog-text {
+	min-width: 0;
+}
+
+.home-blog-lead {
+	margin: 0 0 26px;
+	font-size: 15px;
+	line-height: 1.85;
+	color: var(--page-muted);
+}
+
+.home-blog-list .px-card-body {
+	padding: 0;
+}
+
+.home-blog-item {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 20px;
+	color: inherit;
+	text-decoration: none;
+	transition: background-color 0.15s;
+}
+
+.home-blog-item + .home-blog-item {
+	border-top: 1px solid var(--page-line);
+}
+
+.home-blog-item:hover {
+	background: var(--page-grid);
+}
+
+.home-blog-item-no {
+	flex: none;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: var(--page-muted);
+}
+
+.home-blog-item-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.home-blog-item-title {
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.5;
+	transition: color 0.15s;
+}
+
+.home-blog-item:hover .home-blog-item-title {
+	color: var(--px-primary-6);
+}
+
+.home-blog-item-date {
+	font-size: 12px;
+	color: var(--page-muted);
+}
+
+.home-blog-item-arrow {
+	flex: none;
+	font-size: 14px;
+	color: var(--page-muted);
+	transition: color 0.15s;
+}
+
+.home-blog-item:hover .home-blog-item-arrow {
+	color: var(--px-primary-6);
+}
+
+@media (max-width: 900px) {
+	.home-blog-layout {
+		grid-template-columns: 1fr;
+	}
 }
 
 @media (max-width: 720px) {

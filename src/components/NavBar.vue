@@ -7,11 +7,11 @@
 				<span class="nav-ico" v-html="icons.home" aria-hidden="true"></span>
 				<span class="nav-label">Home</span>
 			</RouterLink>
-			<RouterLink class="nav-link" to="/reclarify">
+			<RouterLink class="nav-link" to="/Reclarify">
 				<span class="nav-ico" v-html="icons.reclarify" aria-hidden="true"></span>
 				<span class="nav-label">Reclarify</span>
 			</RouterLink>
-			<RouterLink class="nav-link" to="/color-delta">
+			<RouterLink class="nav-link" to="/Color-Delta">
 				<span class="nav-ico" v-html="icons.colorDelta" aria-hidden="true"></span>
 				<span class="nav-label">Color Delta</span>
 			</RouterLink>
@@ -47,11 +47,11 @@
 				<span class="nav-ico" v-html="icons.home" aria-hidden="true"></span>
 				Home
 			</RouterLink>
-			<RouterLink class="nav-menu-link" to="/reclarify" @click="menuOpen = false">
+			<RouterLink class="nav-menu-link" to="/Reclarify" @click="menuOpen = false">
 				<span class="nav-ico" v-html="icons.reclarify" aria-hidden="true"></span>
 				Reclarify
 			</RouterLink>
-			<RouterLink class="nav-menu-link" to="/color-delta" @click="menuOpen = false">
+			<RouterLink class="nav-menu-link" to="/Color-Delta" @click="menuOpen = false">
 				<span class="nav-ico" v-html="icons.colorDelta" aria-hidden="true"></span>
 				Color Delta
 			</RouterLink>

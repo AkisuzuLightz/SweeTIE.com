@@ -1,7 +1,13 @@
 <template>
 	<main class="reclarify">
 		<section class="rc-hero">
-			<Tag variant="outline" theme="success" shape="round" size="small">PDF 色阶工具 · {{ version }}</Tag>
+			<!-- Dark-mode spotlight beam (layered light cone, sways on load). -->
+			<div class="rc-hero-beam" aria-hidden="true">
+				<span class="rc-hero-beam-mid-outer"></span>
+				<span class="rc-hero-beam-mid"></span>
+			</div>
+
+			<Tag variant="outline" color="#3b7ddd" shape="round" size="small">PDF 色阶工具 · {{ version }}</Tag>
 
 			<div class="rc-brand">
 				<div class="rc-logo-wrap">

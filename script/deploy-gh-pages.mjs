@@ -46,8 +46,8 @@ function main() {
 	)
 
 	// GitHub Pages 404 fallback: serve the SPA for unknown deep paths, and
-	// translate a real path (e.g. /SweeTIE.com/home) into the hash route so
-	// `/home` (no '#') lands on the homepage too.
+	// translate a real path (e.g. /SweeTIE.com/Reclarify) into the hash route so
+	// `/Reclarify` (no '#') lands on the page too.
 	const base = (process.env.PUBLIC_BASE || '/SweeTIE.com/').replace(/\/$/, '')
 	const notFoundHtml = `<!doctype html>
 <html lang="zh-CN">
@@ -60,8 +60,9 @@ function main() {
 				var path = location.pathname.slice(base.length) || '/'
 				var hash = location.hash.replace(/^#/, '')
 				if (!hash) {
-					// Map real path -> hash route (e.g. /home -> #/, /reclarify -> #/reclarify)
-					location.replace(base + '/#' + (path === '/home' || path === '/home/' ? '/' : path))
+					// Map real path -> hash route (e.g. /Home -> #/, /Reclarify -> #/Reclarify)
+					var lower = path.toLowerCase()
+					location.replace(base + '/#' + (lower === '/home' || lower === '/home/' ? '/' : path))
 				}
 			})()
 		</script>
