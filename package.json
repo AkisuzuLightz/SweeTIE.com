@@ -9,7 +9,9 @@
 		"build": "vite build",
 		"build:single": "node script/build-single.mjs",
 		"preview": "vite preview",
-		"deploy": "node script/deploy-gh-pages.mjs"
+		"deploy": "node script/deploy-gh-pages.mjs",
+		"deploy:cloudflare": "node script/deploy-cloudflare.mjs",
+		"deploy:both": "node script/deploy-gh-pages.mjs && node script/deploy-cloudflare.mjs"
 	},
 	"dependencies": {
 		"@floating-ui/dom": "^1.7.4",

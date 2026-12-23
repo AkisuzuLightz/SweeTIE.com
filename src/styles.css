@@ -581,7 +581,7 @@ html.dark .px-button:not(.px-button__outline):not(.px-button__plain):not(.px-but
 .rc-logo {
 	position: relative;
 	z-index: 1;
-	width: clamp(200px, 34vw, 380px);
+	width: 360px;
 	height: auto;
 	image-rendering: pixelated;
 }
@@ -2426,6 +2426,20 @@ html.dark .cd-step-arrow-img {
 
 	.cd-wordmark img {
 		width: min(480px, 90vw);
+	}
+
+	.rc-logo {
+		width: min(360px, 90vw);
+	}
+
+	.rc-hero {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+
+	.rc-logo-wrap {
+		padding-left: 0;
+		padding-right: 0;
 	}
 
 	.cd-tagline {

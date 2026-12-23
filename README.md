@@ -24,6 +24,15 @@ pnpm build:single # 生成可双击的单文件 dist-single/index.html
 
 Windows 上也可直接双击 `start-dev.cmd` / `start-preview.cmd`。
 
+## 部署
+
+两个目标都在本地构建（Pixelium 组件库在仓库外），产物分别推送到各自的分支：
+
+- GitHub Pages：`pnpm deploy` → `vite build`（base `/SweeTIE.com/`）→ 推送到 `gh-pages` 分支
+- Cloudflare Pages：`pnpm deploy:cloudflare` → `vite build --base=/` → 推送到 `cloudflare` 分支
+  （Git 集成：Production branch 选 `cloudflare`，Build command 留空，Build output directory 填 `/`）
+- 两个一起：`pnpm deploy:both`
+
 ## 结构
 
 ```
@@ -75,7 +84,7 @@ Windows 上也可直接双击 `start-dev.cmd` / `start-preview.cmd`。
 - 新文章：在 `src/blog/` 新建 `.md`，frontmatter 只写 `date`（如 `date: "2026-12-22"`）
 - **写作规范**：第一处 `# 一级标题` 是文章标题；紧跟 H1 的第一段正文是引言（列表摘要）；H1 之前的第一张图片是头图（列表封面 + 文章页顶部全宽头图）
 - 头图图片用 public 路径（如 `![金色小猫](/blog/covers/cat-golden.jpg)`）；没有头图时自动轮换 `public/blog/covers/` 的预设照片（见 `CREDITS.md`）
-- 文章页头图横跨整个页面、顶端到导航栏顶端（半透明导航叠在图上），高度 `clamp(240px, 30vw, 480px)`；标题、引言、「← Blog」叠在头图底部（白字），正文里重复的 H1 和第一段会自动隐藏
+- 文章页头图横跨整个页面、顶端到导航栏顶端（半透明导航叠在图上），高度 `clamp(360px, 30vw, 480px)`；标题、引言、「← Blog」叠在头图底部（白字），正文里重复的 H1 和第一段会自动隐藏
 - 文章列表页顶部也有全宽头图轮播：每 4 秒淡入淡出切换到下一张（0.7s opacity transition），轮播所有文章的头图，悬停不暂停；「Blog」标题和副标题同样叠在轮播图上
 - 头图叠加字号：标题 `clamp(2.4rem, 4.2vw, 3.25rem)`（1280 实测 52px），引言 `clamp(1.05rem, 1.5vw, 1.35rem)`（1280 实测 18.96px），白字 + 底部渐变遮罩
 - **版心规范**：全站内容区最大宽度统一为 `--page-content-width: 1080px`（`src/styles.css` 的 `:root`），`.section`、`.blog-page`、`.blog-post-content` 都用它（含左右各 24px padding）
