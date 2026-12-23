@@ -14,23 +14,14 @@
 		"deploy:both": "node script/deploy-gh-pages.mjs && node script/deploy-cloudflare.mjs"
 	},
 	"dependencies": {
-		"@floating-ui/dom": "^1.7.4",
-		"@hackernoon/pixel-icon-library": "^1.0.6",
+		"@pixelium/web-vue": "0.2.3-alpha",
 		"gsap": "^3.15.1",
-		"mitt": "^3.0.1",
-		"nanoid": "^5.1.5",
-		"overlayscrollbars": "^2.13.0",
-		"overlayscrollbars-vue": "^0.5.9",
-		"parsnip-kit": "^0.1.1",
 		"pixelarticons": "^1.8.1",
 		"vue": "^3.5.17",
 		"vue-router": "^4.4.0"
 	},
 	"devDependencies": {
 		"@vitejs/plugin-vue": "^6.0.1",
-		"@vitejs/plugin-vue-jsx": "^5.1.1",
-		"@vue-macros/define-render": "3.0.0-beta.23",
-		"less": "^4.4.0",
 		"svgo": "^4.0.0",
 		"typescript": "~5.8.3",
 		"unplugin-vue-markdown": "^32.1.1",

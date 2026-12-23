@@ -1,6 +1,6 @@
 // Based on jpkleemans/vite-svg-loader (MIT, https://github.com/jpkleemans/vite-svg-loader)
-// Adapted from pixelium-design/packages/web-vue/plugin/svg-loader.ts so that the
-// icon script file is resolved from configuration instead of the process CWD.
+// Adapted from Pixelium Design's vite-svg-loader so that the icon script file
+// is resolved from configuration instead of the process CWD.
 import { readFile } from 'node:fs/promises'
 import { compileScript, parse } from 'vue/compiler-sfc'
 import { optimize as optimizeSvg } from 'svgo'

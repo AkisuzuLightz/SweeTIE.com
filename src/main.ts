@@ -8,7 +8,7 @@ import BlogIndex from './pages/blog/BlogIndex.vue'
 import BlogPost from './pages/blog/BlogPost.vue'
 
 // Pixel font shipped with the component library.
-import '../../pixelium-design-0.2.3-alpha/packages/web-vue/lib/share/style/font.css'
+import '@pixelium/web-vue/dist/font.css'
 import './styles.css'
 import './style-md.css'
 import './style-blog.css'

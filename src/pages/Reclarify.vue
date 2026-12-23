@@ -190,7 +190,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { Card, Collapse, CollapseItem, Divider, Tag } from '@pixelium/web-vue'
+import { Card, Collapse, CollapseItem, Divider, Tag } from '@pixelium/web-vue/es'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import DownloadActions from '../components/DownloadActions.vue'

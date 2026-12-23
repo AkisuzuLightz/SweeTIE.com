@@ -324,7 +324,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import type { Component } from 'vue'
-import { Button, Card, Collapse, CollapseItem, ColorPicker, Divider, Icon, Link, Tab, TabPanel, Tag } from '@pixelium/web-vue'
+import { Button, Card, Collapse, CollapseItem, ColorPicker, Divider, Icon, Link, Tab, TabPanel, Tag } from '@pixelium/web-vue/es'
 import IconChannel from 'pixelarticons/svg/sliders.svg'
 import IconPaint from 'pixelarticons/svg/art-text.svg'
 import IconSwatch from 'pixelarticons/svg/colors-swatch.svg'

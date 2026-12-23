@@ -140,7 +140,7 @@
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { Button, Card, Divider, Icon, Space, Tag, Typewriter } from '@pixelium/web-vue'
+import { Button, Card, Divider, Icon, Space, Tag, Typewriter } from '@pixelium/web-vue/es'
 import IconBookOpen from 'pixelarticons/svg/book-open.svg'
 import { blogPosts } from '../blog/posts'
 

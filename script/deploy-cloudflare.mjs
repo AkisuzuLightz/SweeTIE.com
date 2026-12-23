@@ -5,10 +5,8 @@
 //
 // Usage:  pnpm deploy:cloudflare
 //
-// Why local build: the Pixelium component library is a sibling directory
-// (../pixelium-design-0.2.3-alpha) that exists only on this machine, not in CI
-// or the repo. GitHub Pages (`pnpm deploy`) keeps building with its
-// `/SweeTIE.com/` base; this script only changes the base for this build.
+// GitHub Pages (`pnpm deploy`) keeps building with its `/SweeTIE.com/` base;
+// this script only changes the base for this build.
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, rmSync, cpSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'

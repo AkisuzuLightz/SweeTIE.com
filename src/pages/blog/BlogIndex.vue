@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import { Card } from '@pixelium/web-vue'
+import { Card } from '@pixelium/web-vue/es'
 import { blogPosts } from '../../blog/posts'
 
 const activeIndex = ref(0)

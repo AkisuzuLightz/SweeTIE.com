@@ -3,9 +3,7 @@
 //
 // Usage:  pnpm deploy   (or double-click deploy.cmd on Windows)
 //
-// Why local build: the Pixelium component library is a sibling directory
-// (../pixelium-design-0.2.3-alpha) that exists only on this machine, not in CI
-// or the repo. So we build here and publish the result to gh-pages.
+// The site is built locally and the result is published to the gh-pages branch.
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, rmSync, cpSync, writeFileSync, mkdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'

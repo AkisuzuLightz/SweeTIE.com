@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { Divider } from '@pixelium/web-vue'
+import { Divider } from '@pixelium/web-vue/es'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import NavBar from './components/NavBar.vue'
 
