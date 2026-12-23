@@ -1,6 +1,8 @@
 # SweeTIE.com
 
-SweeTIE.com 是 SweeTIE 的个人主页与项目集：收藏我做过的项目、设计，以及偶尔写下的 Blog 文章。
+SweeTIE.com 是我的个人主页与项目集：收藏我做过的项目、设计，以及偶尔写下的 Blog 文章。
+
+**[Github Pages 线路](https://akisuzulightz.github.io/SweeTIE.com/) | [Cloudflare 线路](https://sweetie-com.pages.dev/)**
 
 ## 站点内容
 
@@ -10,7 +12,21 @@ SweeTIE.com 是 SweeTIE 的个人主页与项目集：收藏我做过的项目�
 - **Blog** —— 关于设计、代码与日常折腾的文章；`#/Blog/About` 是本站的介绍。
 - **关于** —— 关于我和我的朋友们。
 
-界面采用 [Pixelium Design](https://shika-works.github.io/pixelium-design/) 的像素风组件库。站内使用 hash 路由：`#/Reclarify`、`#/Color-Delta`、`#/Blog`。
+## 站点特色
+
+### Pixelium 像素风视觉语言
+
+界面采用 [Pixelium Design](https://shika-works.github.io/pixelium-design/) 的像素风组件库。
+
+Pixelium Design 是基于 Vue 的像素风 UI 组件库，使用 TypeScript 与 Vite 构建。怀旧像素美学、可树摇组件、深浅主题、开箱即用、类型安全。
+
+### Markdown Blog 系统
+
+在 `src/blog/` 新建 `.md` 文件，开头写上 `date`（如 `date: "2026-12-22"`）：
+
+- 第一处 `# 标题` 是文章标题；
+- 紧跟标题的第一段是摘要；
+- 标题前的第一张图是封面（没有时自动使用预设封面）。
 
 ## 本地运行
 
@@ -23,14 +39,6 @@ pnpm build        # 构建到 dist/
 pnpm preview      # 预览构建结果
 pnpm build:single # 生成单文件版 dist-single/index.html
 ```
-
-## 写一篇文章
-
-在 `src/blog/` 新建 `.md` 文件，开头写上 `date`（如 `date: "2026-12-22"`）：
-
-- 第一处 `# 标题` 是文章标题；
-- 紧跟标题的第一段是摘要；
-- 标题前的第一张图是封面（没有时自动使用预设封面）。
 
 ## 部署
 
