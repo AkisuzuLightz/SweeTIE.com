@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<title>SweeTIE.com</title>
+		<script>
+			(function () {
+				var base = "/SweeTIE.com"
+				var path = location.pathname.slice(base.length) || '/'
+				var hash = location.hash.replace(/^#/, '')
+				if (!hash) {
+					// Map real path -> hash route (e.g. /Home -> #/, /Reclarify -> #/Reclarify)
+					var lower = path.toLowerCase()
+					location.replace(base + '/#' + (lower === '/home' || lower === '/home/' ? '/' : path))
+				}
+			})()
+		</script>
+	</head>
+	<body>
+		<div id="app"></div>
+	</body>
+</html>
