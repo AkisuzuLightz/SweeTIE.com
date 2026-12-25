@@ -4,7 +4,8 @@
 	--page-muted: #6f6d63;
 	--page-line: #d9d5c9;
 	--page-grid: rgba(38, 38, 31, 0.07);
-	--page-nav: rgba(242, 240, 234, 0.82);
+	--page-nav: rgba(242, 240, 234, 0.9);
+	--page-menu-bg: rgba(242, 240, 234, 0.9);
 	/* Per-page accent color. Default = library primary; each page root may
 	   override this variable to give itself its own theme color. */
 	--page-accent: var(--px-primary-6);
@@ -18,7 +19,8 @@ html.dark {
 	--page-muted: #97948b;
 	--page-line: #26262a;
 	--page-grid: rgba(233, 231, 224, 0.05);
-	--page-nav: rgba(17, 17, 19, 0.82);
+	--page-nav: rgba(17, 17, 19, 0.9);
+	--page-menu-bg: rgba(17, 17, 19, 0.9);
 }
 
 * {
@@ -126,8 +128,9 @@ html.dark .px-button:not(.px-button__outline):not(.px-button__plain):not(.px-but
 	margin: 0 2px;
 }
 
-/* Active page indicator (vue-router adds .router-link-active). */
-.nav-link.router-link-active {
+/* Active page indicator (vue-router adds .router-link-active; buttons use .is-active). */
+.nav-link.router-link-active,
+.nav-link.is-active {
 	color: var(--px-primary-6);
 	font-weight: 700;
 }
@@ -182,6 +185,75 @@ html.dark .px-button:not(.px-button__outline):not(.px-button__plain):not(.px-but
 	color: var(--px-primary-6);
 }
 
+/* Desktop dropdown groups: Projects / More. Open on hover, keyboard focus, or click. */
+.nav-group {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+/* Make the whole top-level tab a hover/click target: full bar height and
+   the gap around the label (negative margin keeps the visual layout). */
+.nav-links > .nav-link,
+.nav-links > .nav-group,
+.nav-links > .theme-toggle {
+	padding: 13px 16px;
+	margin: -13px -16px;
+}
+
+.nav-trigger {
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	cursor: pointer;
+}
+
+.nav-group.is-open > .nav-trigger {
+	color: var(--px-primary-6);
+}
+
+.nav-dropdown {
+	position: absolute;
+	top: calc(100% + 5.5px);
+	left: 50%;
+	z-index: 20;
+	width: 144px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 8px;
+	background: var(--page-menu-bg);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	border: 1px solid var(--page-line);
+	border-radius: 8px;
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translate(-50%, -5px);
+	transition:
+		opacity 0.15s ease,
+		transform 0.15s ease,
+		visibility 0.15s;
+}
+
+.nav-group:hover > .nav-dropdown,
+.nav-group:focus-within > .nav-dropdown,
+.nav-group.is-open > .nav-dropdown {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: translate(-50%, 0);
+}
+
+.nav-ext {
+	margin-left: auto;
+	color: var(--page-muted);
+	font-size: 12px;
+}
+
 .nav-line {
 	width: 1px;
 	height: 14px;
@@ -198,7 +270,7 @@ html.dark .px-button:not(.px-button__outline):not(.px-button__plain):not(.px-but
 	height: 34px;
 	padding: 0 8px;
 	background: transparent;
-	border: 1px solid var(--page-line);
+	border: 0;
 	border-radius: 6px;
 	cursor: pointer;
 }
@@ -221,10 +293,12 @@ html.dark .px-button:not(.px-button__outline):not(.px-button__plain):not(.px-but
 	flex-direction: column;
 	gap: 4px;
 	padding: 8px;
-	background: var(--page-bg);
+	background: var(--page-menu-bg);
 	border: 1px solid var(--page-line);
 	border-radius: 8px;
 	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+	max-height: calc(100vh - 100px);
+	overflow-y: auto;
 }
 
 .nav-menu-link {
@@ -261,6 +335,22 @@ html.dark .px-button:not(.px-button__outline):not(.px-button__plain):not(.px-but
 	margin-top: 2px;
 	border-top: 1px solid var(--page-line);
 	border-radius: 0 0 6px 6px;
+}
+
+.nav-menu-group {
+	display: flex;
+	flex-direction: column;
+}
+
+.nav-menu-toggle {
+	width: 100%;
+}
+
+.nav-menu-sub {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding-left: 16px;
 }
 
 /* ---------- hero ---------- */
@@ -1296,6 +1386,24 @@ html.dark .rc-step-arrow-img {
 	font-size: 34px;
 	background: var(--page-grid);
 	border-radius: 10px;
+}
+
+.home-author-avatar img {
+	display: block;
+	width: 44px;
+	height: 44px;
+	object-fit: contain;
+}
+
+/* Photo avatars (AkisuzuLightz / DeepSeek) fill the 64×64 tile. */
+.home-author-avatar--photo {
+	overflow: hidden;
+}
+
+.home-author-avatar--photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
 }
 
 .home-author-text h3 {

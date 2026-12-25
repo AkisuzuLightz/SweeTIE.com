@@ -113,7 +113,7 @@ const markdownPosts = Object.entries(markdownModules).map(([file, mod]): BlogPos
 	}
 })
 
-// README.md is the special /Blog/About article and follows the same Markdown
+// README.md is the special /Blogs/About article and follows the same Markdown
 // contract for its title and excerpt.
 const aboutParsed = parseBlogMarkdown(readmeRaw)
 const aboutPost: BlogPost = {

@@ -38,7 +38,7 @@ onUnmounted(stopSlideshow)
 			/>
 			<div class="blog-hero-inner">
 				<header class="blog-head">
-					<h1 class="blog-hero-title">Blog</h1>
+					<h1 class="blog-hero-title">Blogs</h1>
 				<p class="blog-hero-lead">写下的东西 · 共 {{ blogPosts.length }} 篇，按时间倒序</p>
 				</header>
 			</div>
@@ -50,7 +50,7 @@ onUnmounted(stopSlideshow)
 					v-for="post in blogPosts"
 					:key="post.slug"
 					class="blog-entry"
-					:to="`/Blog/${post.slug}`"
+					:to="`/Blogs/${post.slug}`"
 				>
 					<Card class="blog-entry-card" shape="round">
 						<div class="blog-entry-inner">

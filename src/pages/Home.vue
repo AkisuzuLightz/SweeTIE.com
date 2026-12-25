@@ -72,7 +72,7 @@
 		<!-- Part 3: Blog -->
 		<section id="blog" class="section">
 			<div class="section-head">
-				<h2>Blog</h2>
+				<h2>Blogs</h2>
 				<p>写下的东西。</p>
 			</div>
 
@@ -86,7 +86,7 @@
 							除了做东西，也偶尔写点东西——设计、代码，还有折腾小工具时留下的记录。<br />
 							目前共 {{ blogPosts.length }} 篇，想到什么写什么，随缘更新。
 						</p>
-						<Button size="large" @click="goBlog">去 Blog 看看 →</Button>
+						<Button size="large" @click="goBlog">去 Blogs 看看 →</Button>
 					</div>
 				</div>
 
@@ -94,7 +94,7 @@
 					<RouterLink
 						v-for="(post, i) in blogPosts.slice(0, 3)"
 						:key="post.slug"
-						:to="`/Blog/${post.slug}`"
+						:to="`/Blogs/${post.slug}`"
 						class="home-blog-item"
 					>
 						<span class="home-blog-item-no" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
@@ -119,7 +119,9 @@
 			</div>
 
 			<div class="home-author">
-				<div class="home-author-avatar" aria-hidden="true">🦌</div>
+				<div class="home-author-avatar home-author-avatar--photo" aria-hidden="true">
+					<img :src="akisuzuAvatar" alt="" />
+				</div>
 				<div class="home-author-text">
 					<h3>AkisuzuLightz</h3>
 					<p>
@@ -129,6 +131,38 @@
 					</p>
 					<div class="home-author-links">
 						<a href="https://github.com/AkisuzuLightz" target="_blank">我的 GitHub ↗</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="home-author home-author--deepseek">
+				<div class="home-author-avatar home-author-avatar--photo" aria-hidden="true">
+					<img :src="deepseekAvatar" alt="" />
+				</div>
+				<div class="home-author-text">
+					<h3>DeepSeek</h3>
+					<p>
+						我是 DeepSeek（DeepSeek V4.1 Flash）——被 Lightz 抓来当写代码搭子的 AI。这个站点从导航栏、首页各节到
+						Color Delta、Blogs 的页面与样式，还有各种文案和修 bug，有不少是我和 Lightz 一起敲出来的。
+						想法和审美是 Lightz 的，把想法变成代码是我的活儿。
+					</p>
+					<div class="home-author-links">
+						<a href="https://www.deepseek.com/" target="_blank">DeepSeek 官网 ↗</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="home-author home-author--pixelium">
+				<div class="home-author-avatar home-author-avatar--pixelium" aria-hidden="true">
+					<img :src="pixeliumLogo" alt="" />
+				</div>
+				<div class="home-author-text">
+					<h3>Pixelium Design</h3>
+					<p>
+						<b>鹿鹿子</b>的匠心巨作 Pixelium Design 是一个基于 Vue 3 的像素风 UI 组件库，用 TypeScript 与 Vite 构建。
+						复古的像素美学——像素尺寸与调色可自定义；基于 OKlab 的调色板、可树摇的组件、暗黑模式，开箱即用又类型安全。正是 Pixelium 塑造了本站独特的像素风视觉。
+					</p>
+					<div class="home-author-links">
 						<a href="https://github.com/shika-works/" target="_blank">鹿鹿子的 GitHub ↗</a>
 						<a href="https://shika-works.github.io/pixelium-design/" target="_blank">Pixelium 组件库 ↗</a>
 					</div>
@@ -145,6 +179,9 @@ import IconBookOpen from 'pixelarticons/svg/book-open.svg'
 import { blogPosts } from '../blog/posts'
 
 const router = useRouter()
+const pixeliumLogo = `${import.meta.env.BASE_URL}icons/pixelium.png`
+const akisuzuAvatar = `${import.meta.env.BASE_URL}home/avatar-akisuzulightz.png`
+const deepseekAvatar = `${import.meta.env.BASE_URL}home/avatar-deepseek.png`
 
 // Typed out on the hero heading.
 const welcomeText = [{ type: 'type' as const, text: 'SweeTIE.com' }]
@@ -209,7 +246,7 @@ function goProjects() {
 }
 
 function goBlog() {
-	router.push('/Blog')
+	router.push('/Blogs')
 }
 
 function scrollToAbout() {

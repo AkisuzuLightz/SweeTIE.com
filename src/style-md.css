@@ -127,6 +127,13 @@
 	border: 1px solid var(--page-line);
 }
 
+/* Badges (e.g. shields.io in README) keep their intrinsic size without the
+   article-image border. */
+.markdown-body img[src*='img.shields.io'] {
+	border: 0;
+	vertical-align: middle;
+}
+
 /* ---------- 代码 ---------- */
 
 .markdown-body code {

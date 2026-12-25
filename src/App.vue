@@ -23,9 +23,30 @@
 </template>
 
 <script setup lang="ts">
+import { nextTick, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { Divider } from '@pixelium/web-vue/es'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import NavBar from './components/NavBar.vue'
+
+const route = useRoute()
+
+// A route hash (e.g. /#about from the More menu) scrolls to that section.
+// Same-page hash changes are handled after nextTick; cross-page ones after
+// the page transition settles (onAfterEnter).
+function scrollToHash() {
+	if (!route.hash) return
+	document.querySelector(route.hash)?.scrollIntoView({ behavior: 'smooth' })
+}
+
+watch(
+	() => route.hash,
+	async (hash) => {
+		if (!hash) return
+		await nextTick()
+		scrollToHash()
+	}
+)
 
 // Scroll the outgoing page to the top while it fades out. Running this on the
 // old (still-tall) page avoids the clamp-to-7px problem of scrolling after the
@@ -50,5 +71,6 @@ function onBeforeLeave() {
 // but a refresh is cheap and keeps measurements accurate).
 function onAfterEnter() {
 	ScrollTrigger.refresh()
+	scrollToHash()
 }
 </script>

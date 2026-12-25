@@ -39,17 +39,20 @@ const router = createRouter({
 			meta: { title: 'Color Delta · SweeTIE.com', accent: '#c92a63' }
 		},
 		{
-			path: '/Blog',
+			path: '/Blogs',
 			name: 'blog',
 			component: BlogIndex,
-			meta: { title: 'Blog · SweeTIE.com', accent: '#00a891' }
+			meta: { title: 'Blogs · SweeTIE.com', accent: '#00a891' }
 		},
 		{
-			path: '/Blog/:slug',
+			path: '/Blogs/:slug',
 			name: 'blog-post',
 			component: BlogPost,
-			meta: { title: 'Blog · SweeTIE.com', accent: '#00a891' }
+			meta: { title: 'Blogs · SweeTIE.com', accent: '#00a891' }
 		},
+		// Old /Blog URLs redirect to the new /Blogs paths.
+		{ path: '/Blog', redirect: '/Blogs' },
+		{ path: '/Blog/:slug', redirect: (to) => `/Blogs/${String(to.params.slug)}` },
 		// Unknown paths fall back to the homepage.
 		{ path: '/:pathMatch(.*)*', redirect: '/' }
 	],

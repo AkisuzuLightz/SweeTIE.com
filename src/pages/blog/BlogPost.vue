@@ -14,7 +14,7 @@ watchEffect(() => {
 		? post.value.slug === 'About'
 			? 'About · SweeTIE.com'
 			: `${post.value.title} · SweeTIE.com`
-		: 'Blog · SweeTIE.com'
+		: 'Blogs · SweeTIE.com'
 })
 </script>
 
@@ -23,7 +23,7 @@ watchEffect(() => {
 		<div v-if="post" class="blog-post-cover">
 			<img :src="post.cover" :alt="post.title" />
 			<div class="blog-hero-inner">
-				<RouterLink class="blog-back" to="/Blog">← Blog</RouterLink>
+				<RouterLink class="blog-back" to="/Blogs">← Blogs</RouterLink>
 				<h1 class="blog-hero-title">{{ post.title }}</h1>
 				<p class="blog-hero-lead">{{ post.summary }}</p>
 			</div>
@@ -32,9 +32,9 @@ watchEffect(() => {
 		<div class="blog-post-content">
 			<component v-if="post" :is="post.component" />
 			<div v-else class="blog-missing">
-				<RouterLink class="blog-back" to="/Blog">← Blog</RouterLink>
+				<RouterLink class="blog-back" to="/Blogs">← Blogs</RouterLink>
 				<p>没有找到这篇文章。</p>
-				<RouterLink to="/Blog">返回 Blog</RouterLink>
+				<RouterLink to="/Blogs">返回 Blogs</RouterLink>
 			</div>
 		</div>
 	</main>

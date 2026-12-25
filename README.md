@@ -1,15 +1,25 @@
+<div align="center">
+
 # SweeTIE.com
 
-SweeTIE.com 是我的个人主页与项目集：收藏我做过的项目、设计，以及偶尔写下的 Blog 文章。
+SweeTIE.com 是我的个人主页与项目集：收藏我做过的项目、设计，以及偶尔写下的 Blogs 文章。
 
-**[Github Pages 线路](https://akisuzulightz.github.io/SweeTIE.com/) | [Cloudflare 线路](https://sweetie-com.pages.dev/)**
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+[![Pixelium Design](https://img.shields.io/badge/Pixelium%20Design-0.2.3--alpha-00a891?style=flat-square)](https://shika-works.github.io/pixelium-design/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-4c1?style=flat-square)](LICENSE)
+
+**[Github Pages 线路：](https://akisuzulightz.github.io/SweeTIE.com/)**
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-online-222222?style=flat-square&logo=githubpages&logoColor=white)](https://akisuzulightz.github.io/SweeTIE.com/)  | 
+**[Cloudflare 线路：](https://sweetie-com.pages.dev/)**[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-online-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)](https://sweetie-com.pages.dev/)
+
+</div>
 
 ## 站点内容
 
-- **首页** —— 整个站点的入口：欢迎语、项目一览、最新 Blog 与关于。
+- **首页** —— 整个站点的入口：欢迎语、项目一览、最新 Blogs 与关于。
 - **Reclarify** —— 把 PDF 逐页渲染成图片、调亮度色阶，再合并回新 PDF 的 Windows 桌面工具，让扫描件更清晰、更适合打印。
 - **Color Delta** —— Adobe Illustrator 的色差取样与偏移面板：取两个对象的色差 Δ，再原样叠加到其他对象上。
-- **Blog** —— 关于设计、代码与日常折腾的文章；`#/Blog/About` 是本站的介绍。
+- **Blogs** —— 关于设计、代码与日常折腾的文章；`#/Blogs/About` 是本站的介绍。
 - **关于** —— 关于我和我的朋友们。
 
 ## 站点特色
